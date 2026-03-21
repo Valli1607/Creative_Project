@@ -1,0 +1,15 @@
+# Ignore Visual Studio workspace files
+.vs/
+
+# Ignore build outputs
+Debug/
+Release/
+*.exe
+*.obj
+*.pdb
+
+# Ignore user-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
