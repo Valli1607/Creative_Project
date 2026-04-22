@@ -1,2 +1,6 @@
 # Ignore Visual Studio workspace files
 .vs/
+
+# CMake build folders (CLion creates this)
+ITproject/cmake-build-debug/
+ITproject/cmake-build-release/
