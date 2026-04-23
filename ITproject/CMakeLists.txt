@@ -8,4 +8,7 @@ include_directories(.)
 add_executable(ITproject
         Literature.h
         main.cpp
-        User.h)
+        User.h
+        Literature.cpp
+        OriginDate.cpp
+        OriginDate.h)

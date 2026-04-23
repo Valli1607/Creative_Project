@@ -1,5 +1,24 @@
 # Ignore Visual Studio workspace files
 .vs/
+ITproject/.vs/
+*.sln
+ITproject/*.sln
+*.vcxproj
+ITproject/*.vcxproj
+*.vcxproj.filters
+ITproject/*.vcxproj.filters
+*.vcxproj.user
+ITproject/*.vcxproj.user
+*.suo
+ITproject/*.suo
+*.user
+ITproject/*.user
+
+# VS build folders inside ITproject/
+x64/
+ITproject/x64/
+x86/
+ITproject/x86/
 
 # CMake build folders (CLion creates this)
 ITproject/cmake-build-debug/
