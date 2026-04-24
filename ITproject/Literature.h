@@ -35,5 +35,4 @@ public:
 	void setTopics(const std::vector<std::string>& topics_);
 	void setTags(const std::vector<std::string>& tags_);
 	void setDesc(const std::string& desc_);
-
 };
