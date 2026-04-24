@@ -2,7 +2,7 @@
 #include<iostream>
 #include<map>
 #include<vector>
-#include"Literature.h"
+#include "Literature.h"
 #include<string>
 class Library
 {
@@ -10,7 +10,7 @@ class Library
 	std::map<std::string, std::vector<int>> indAuthor;
 	std::map<std::string, std::vector<int>> indTopic;
 	std::map<int, std::vector<int>> indDifficulty;
-	std::map<float, std::string<int>> indRaiting;
+	std::map<float, std::vector<int>> indRaiting;
 public:
 	Library();
 	~Library();

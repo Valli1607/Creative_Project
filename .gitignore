@@ -1,6 +1,6 @@
 # Ignore Visual Studio workspace files
 .vs/
-ITproject/.vs/
+backend/.vs/
 *.sln
 ITproject/*.sln
 *.vcxproj
@@ -16,10 +16,10 @@ ITproject/*.user
 
 # VS build folders inside ITproject/
 x64/
-ITproject/x64/
+backend/x64/
 x86/
-ITproject/x86/
+backend/x86/
 
 # CMake build folders (CLion creates this)
-ITproject/cmake-build-debug/
-ITproject/cmake-build-release/
+backend/cmake-build-debug/
+backend/cmake-build-release/
