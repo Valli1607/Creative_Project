@@ -2,7 +2,8 @@
 .vs/
 backend/.vs/
 *.sln
-ITproject/*.sln
+
+
 *.vcxproj
 ITproject/*.vcxproj
 *.vcxproj.filters
@@ -20,6 +21,12 @@ backend/x64/
 x86/
 backend/x86/
 
-# CMake build folders (CLion creates this)
+# CMake build folders
 backend/cmake-build-debug/
 backend/cmake-build-release/
+
+CMakeFiles
+build/
+frontend/build/
+
+.idea/
