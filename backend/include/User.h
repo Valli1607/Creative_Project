@@ -10,4 +10,5 @@ private:
 	std::vector<std::string>	preferences_topics;
 	std::vector<Literature>		history;
 	std::vector<Literature>		liked;
+
 };

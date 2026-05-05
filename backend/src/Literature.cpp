@@ -1,6 +1,3 @@
-//
-// Created by ritias on 23.04.2026.
-//
 #include "../include/Literature.h"
 
 #include <utility>

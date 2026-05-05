@@ -1,12 +1,13 @@
-cmake_minimum_required(VERSION 4.2)
-project(test)
+cmake_minimum_required(VERSION 3.20)
+project(Testing)
 
-add_executable(${PROJECT_NAME}
+
+add_executable(Testing
         main.cpp
 )
 
 # Link to the backend library
-target_link_libraries(${PROJECT_NAME}
+target_link_libraries(Testing
         PRIVATE
         Lit
 )
