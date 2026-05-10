@@ -1,13 +1,26 @@
 #pragma once
 #include <string>
 #include <vector>
+#include<iostream>
 #include "Literature.h"
 
 class UserProfile {
 private:
-	std::string					username;
-	std::vector<std::string>	preferences_tags;
-	std::vector<std::string>	preferences_topics;
-	std::vector<Literature>		history;
-	std::vector<Literature>		liked;
+	std::string	username;
+	std::vector<std::string> preferences_tags;
+	std::vector<std::string> preferences_topics;
+	std::vector<Literature>	history;
+	std::vector<Literature>	liked;
+public:
+	UserProfile() : username("") {}
+	~UserProfile() {}
+	std::string getName();
+	std::vector<std::string> getTags();
+	std::vector<std::string> getTopics();
+	std::vector<Literature>& getHistory();
+	std::vector<Literature>& getLiked();
+	void addLiked(const Literature& book);
+	void addHistory(const Literature& book);
+	void addTopic(const Literature& book);
+	void addTag(const Literature& book);
 };

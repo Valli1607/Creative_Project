@@ -10,9 +10,8 @@
 class OriginDate {
 private:
     int year_;
-    std::string desc_;
 public:
-    OriginDate(int year, std::string desc);
+    OriginDate(int year);
     OriginDate();
     ~OriginDate();
 };
