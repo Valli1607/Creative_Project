@@ -14,12 +14,7 @@ set(HEADERS
 set(SOURCES
     src/Library.cpp
     src/Literature.cpp
-<<<<<<< HEAD
-    src/OriginDate.cpp
-)
-=======
     src/OriginDate.cpp)
->>>>>>> 42f993680ff1f2dc3978263fa24b785ac9622616
 
 add_library(Lit
         STATIC
