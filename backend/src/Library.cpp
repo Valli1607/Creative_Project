@@ -42,7 +42,7 @@ void Library::clear() {
 	remakeInd();
 }
 Literature& Library::operator[](int ind) {
-	if (ind > 0 && ind < books.size()) {
+	if (ind >= 0 && ind < static_cast<int>(books.size())) {
 		return books[ind];
 	}
 	return Literature();
@@ -138,51 +138,26 @@ void Library::loadFile(const std::string& filename) {
 		std::cout << "Couldn't open the file: " << filename << std::endl;
 		return;
 	}
-
-	// Читаем весь файл в строку
-	std::stringstream buffer;
-	buffer << file.rdbuf();
-	std::string content = buffer.str();
-
-	try {
-		// Парсим весь файл как один JSON массив
-		json data = json::parse(content);
-
-		// Проверяем, что это массив
-		if (!data.is_array()) {
-			std::cout << "JSON не является массивом" << std::endl;
-			return;
+	json data;
+	file >> data;
+	for (const auto& item : data) {
+		std::string title = item.value("title", "Unknown");
+		std::string author = item.value("author", "Unknown");
+		int difficulty = item.value("difficulty", 0);
+		float rating = item.value("rating", 0.0f);
+		std::string desc = item.value("description", "");
+		int year = item.value("year", 0);
+		std::vector<std::string> topics;
+		if (item.contains("topics") && item["topics"].is_array()) {
+			topics = item["topics"].get<std::vector<std::string>>();
 		}
-
-		// Проходим по каждому элементу массива
-		for (const auto& item : data) {
-			std::string title = item.value("title", "Unknown");
-			std::string author = item.value("author", "Unknown");
-			int difficulty = item.value("difficulty", 0);
-			float rating = item.value("rating", 0.0f);
-			std::string desc = item.value("description", "");
-			int year = item.value("year", 0);
-
-			std::vector<std::string> topics;
-			if (item.contains("topics") && item["topics"].is_array()) {
-				topics = item["topics"].get<std::vector<std::string>>();
-			}
-
-			std::vector<std::string> tags;
-			if (item.contains("tags") && item["tags"].is_array()) {
-				tags = item["tags"].get<std::vector<std::string>>();
-			}
-
-			OriginDate date(year);
-			Literature book(title, author, date, difficulty, rating, topics, tags, desc);
-			addBook(book);
+		std::vector<std::string> tags;
+		if (item.contains("tags") && item["tags"].is_array()) {
+			tags = item["tags"].get<std::vector<std::string>>();
 		}
-
-		std::cout << "Загружено книг: " << books.size() << std::endl;
-
+		OriginDate date(year);
+		Literature book(title, author, date, difficulty, rating, topics, tags, desc);
+		addBook(book);
 	}
-	catch (const json::parse_error& e) {
-		std::cout << "Ошибка парсинга JSON: " << e.what() << std::endl;
-		std::cout << "Позиция ошибки: " << e.byte << std::endl;
-	}
+	std::cout << "Загружено книг: " << books.size() << std::endl;
 }

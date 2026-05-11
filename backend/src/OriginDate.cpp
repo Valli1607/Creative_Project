@@ -8,3 +8,7 @@
 OriginDate::OriginDate(int year): year_(year){}
 OriginDate::OriginDate() : year_(0){}
 OriginDate::~OriginDate() {}
+std::ostream& operator<<(std::ostream& out, const OriginDate& date) {
+    out << date.getYear();
+    return out;
+}

@@ -2,7 +2,7 @@
 // Created by ritias on 23.04.2026.
 //
 #include "../include/Literature.h"
-
+#include<iostream>
 #include <utility>
 
 Literature::Literature(std::string  title, std::string author, const OriginDate& date, int difficulty, float rating, std::vector<std::string> topics, std::vector<std::string> tags, std::string desc) : title_(std::move(title)), author_(std::move(author)), date_(date), difficulty_(difficulty), rating_(rating), topics_(std::move(topics)), tags_(std::move(tags)), desc_(std::move(desc)) {}
@@ -28,3 +28,22 @@ void Literature::setRating(float rating) { rating_ = rating; }
 void Literature::setTopics(const std::vector<std::string>& topics) { topics_ = topics; }
 void Literature::setTags(const std::vector<std::string>& tags) { tags_ = tags; }
 void Literature::setDesc(const std::string& desc) { desc_ = desc; }
+std::ostream& operator<<(std::ostream& out, const Literature& l) {
+	out << "Title: " << l.getTitle()<<std::endl;
+	out << "Author: " << l.getAuthor() << std::endl;
+	out << "Date: " << l.getDate().getYear()<< std::endl;
+	out << "Desc: " << l.getDesc() << std::endl;
+	out << "Difficulty: " << l.getDifficulty() << std::endl;
+	out << "Raiting: " << l.getRating() << std::endl;
+	out << "Topics: ";
+	for (const auto& item : l.getTopics()) {
+		out << item << ", ";
+	}
+	out << std::endl;
+	out << "Tags: ";
+	for (const auto& item : l.getTags()) {
+		out << item << ", ";
+	}
+	out << std::endl;
+	return out;
+}
