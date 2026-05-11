@@ -5,7 +5,7 @@
 #ifndef _ORIGINDATE_H
 #define _ORIGINDATE_H
 #include <string>
-
+#include<iostream>
 
 class OriginDate {
 private:
@@ -15,8 +15,9 @@ public:
     OriginDate();
     ~OriginDate();
     int getYear() const { return year_; }
+    std::string toString() const;
+    friend std::ostream& operator<<(std::ostream& out, const OriginDate& date);
 };
-std::ostream& operator<<(std::ostream& out, const OriginDate& date);
 
 
 

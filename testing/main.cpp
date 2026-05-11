@@ -7,10 +7,9 @@
 #include<string>
 #include <windows.h>
 int main() {       
-    SetConsoleOutputCP(CP_UTF8);
-    setlocale(LC_ALL, "ru_RU.UTF-8");
-    Library l;
-    l.loadFile("C:/Users/tanta/OneDrive/Desktop/Gitt/Git/ITproject/testing/parsed_batch.jsonl");
+    SetConsoleOutputCP(1251);
+    setlocale(LC_ALL, "ru");
+    Library l("C:/Users/tanta/OneDrive/Desktop/Gitt/Git/ITproject/testing/parsed_batch1.jsonl");
     for (int i = 0; i < 10; i++) {
         std::cout << l[i] << std::endl;
     }

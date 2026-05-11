@@ -1,7 +1,17 @@
 #include"RecommenderSystem.h"
 #include<cmath>
+#include <fstream>
+#include <nlohmann/json.hpp>
+using json = nlohmann::json;
 Recommender::Recommender(Library* lib, UserProfile* us) : library(lib), user(us) {}
 Recommender::~Recommender() {}
+std::string Recommender::toLower(const std::string& str){
+	std::string result = str;
+	for (char& c : result) {
+		c = std::tolower(static_cast<unsigned char>(c));
+	}
+	return result;
+}
 std::vector<float> Recommender::GetBook(const Literature& book, std::vector<std::string> unicA, std::vector<std::string> unicTop, std::vector<std::string> unicTags) {
 	std::vector<float> res;
 	res.push_back(book.getDifficulty() / 10.0f);
@@ -132,11 +142,92 @@ std::vector<Literature> Recommender::recommend(int top) {
 	return res;
 }
 void Recommender::updatePreference(const Literature& likebook) {
-	user->addLiked(book);
+	user->addLiked(likebook);
 	for (const auto& topic : likebook.getTopics()) {
 		user->addTopic(topic);
 	}
 	for (const auto& tag : likebook.getTags()) {
 		user->addTag(tag);
+	}
+}
+std::vector<Literature> Recommender::search(const std::string query) {
+	if (query.empty()) return std::vector<Literature>();
+	std::vector<Literature> res;
+	std::string lowQuery = toLower(query);
+	for (int i = 0; i < library->size(); i++) {
+		const Literature& book = (*library)[i];
+		std::string title = book.getTitle();
+		std::string author = book.getAuthor();
+		if (toLower(title).find(lowQuery) != std::string::npos || toLower(author).find(lowQuery) != std::string::npos) {
+			res.push_back(book);
+			continue;
+		}
+		bool topfound = false;
+		for (const auto& top : book.getTopics()) {
+			if (toLower(top).find(lowQuery) != std::string::npos) {
+				res.push_back(book);
+				topfound = true;
+				break;
+			}
+		}
+		if (topfound) continue;
+		for (const auto& tag : book.getTags()) {
+			if (toLower(tag).find(lowQuery) != std::string::npos) {
+				res.push_back(book);
+				break;
+			}
+		}
+	}
+	return res;
+}
+void Recommender::saveUserData(const std::string& filename) const {
+	json data;
+	data["preferences_tags"] = user->getTags();
+	data["preferences_topics"] = user->getTopics();
+	json likedArray = json::array();
+	for (const auto& book : user->getLiked()) {
+		likedArray.push_back({
+			{"title", book.getTitle()},
+			{"author", book.getAuthor()}
+			});
+	}
+	data["liked"] = likedArray;
+	json historyArray = json::array();
+	for (const auto& book : user->getHistory()) {
+		historyArray.push_back({
+			{"title", book.getTitle()},
+			{"author", book.getAuthor()}
+			});
+	}
+	data["history"] = historyArray;
+	std::ofstream file(filename);
+	file << data.dump(4);
+}
+void Recommender::loadUserData(const std::string& filename) {
+	std::ifstream file(filename);
+	if (!file.is_open()) return;
+	json data;
+	file >> data;
+	user->getTags() = data.value("preferences_tags", std::vector<std::string>());
+	user->getTopics() = data.value("preferences_topics", std::vector<std::string>());
+	if (data.contains("liked") && data["liked"].is_array()) {
+		for (const auto& item : data["liked"]) {
+			std::string title = item.value("title", "");
+			std::string author = item.value("author", "");
+			Literature book = findBookByTitleAndAuthor(title, author);
+			if (book.getTitle() != "Unknown") {  // если книга найдена
+				user->addLiked(book);
+			}
+		}
+	}
+	if (data.contains("history") && data["history"].is_array()) {
+		for (const auto& item : data["history"]) {
+			std::string title = item.value("title", "");
+			std::string author = item.value("author", "");
+			Literature book = findBookByTitleAndAuthor(title, author);
+			if (book.getTitle() != "Unknown") {
+				user->addHistory(book);
+			}
+		}
 	}
 }

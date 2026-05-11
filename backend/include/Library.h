@@ -16,6 +16,7 @@ class Library
 public:
 	Library();
 	~Library();
+	Library(const std::string filename);
 	void addBook(const Literature&);
 	void RemoveBook(int);
 	int size();

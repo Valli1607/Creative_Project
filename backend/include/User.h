@@ -15,12 +15,18 @@ public:
 	UserProfile() : username("") {}
 	~UserProfile() {}
 	std::string getName();
-	std::vector<std::string> getTags();
-	std::vector<std::string> getTopics();
+	std::vector<std::string>& getTags();
+	std::vector<std::string>& getTopics();
 	std::vector<Literature>& getHistory();
 	std::vector<Literature>& getLiked();
 	void addLiked(const Literature& book);
 	void addHistory(const Literature& book);
 	void addTopic(const Literature& book);
 	void addTag(const Literature& book);
+	void setName(std::string name);
+	void delLiked(const Literature& book);
+	void delTopic(const Literature& book);
+	void delTag(const Literature& book);
+	void delTopic(const std::string top);
+	void delTag(const std::string tag);
 };

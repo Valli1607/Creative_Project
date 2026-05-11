@@ -28,13 +28,20 @@ void Literature::setRating(float rating) { rating_ = rating; }
 void Literature::setTopics(const std::vector<std::string>& topics) { topics_ = topics; }
 void Literature::setTags(const std::vector<std::string>& tags) { tags_ = tags; }
 void Literature::setDesc(const std::string& desc) { desc_ = desc; }
+
+
+
+
+
+
+
 std::ostream& operator<<(std::ostream& out, const Literature& l) {
 	out << "Title: " << l.getTitle()<<std::endl;
 	out << "Author: " << l.getAuthor() << std::endl;
-	out << "Date: " << l.getDate().getYear()<< std::endl;
+	out << "Date: " << l.getDate()<< std::endl;
 	out << "Desc: " << l.getDesc() << std::endl;
 	out << "Difficulty: " << l.getDifficulty() << std::endl;
-	out << "Raiting: " << l.getRating() << std::endl;
+	out << "Rating: " << l.getRating() << std::endl;
 	out << "Topics: ";
 	for (const auto& item : l.getTopics()) {
 		out << item << ", ";

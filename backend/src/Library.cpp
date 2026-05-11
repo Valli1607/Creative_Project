@@ -5,7 +5,12 @@
 #include<sstream>
 #include <nlohmann/json.hpp>
 using json = nlohmann::json;
-Library::Library() {}
+Library::Library() {
+	loadFile("C:/Users/tanta/OneDrive/Desktop/Gitt/Git/ITproject/testing/parsed_batch1.jsonl");
+}
+Library::Library(const std::string filename) {
+	loadFile(filename);
+}
 Library:: ~Library() {}
 void Library::remakeInd() {
 	indAuthor.clear();
