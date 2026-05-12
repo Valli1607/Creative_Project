@@ -6,7 +6,7 @@
 #include <nlohmann/json.hpp>
 using json = nlohmann::json;
 Library::Library() {
-	loadFile("C:/Users/tanta/OneDrive/Desktop/Gitt/Git/ITproject/testing/parsed_batch1.jsonl");
+	loadFile("parsed_batch.jsonl");
 }
 Library::Library(const std::string filename) {
 	loadFile(filename);
@@ -16,7 +16,6 @@ void Library::remakeInd() {
 	indAuthor.clear();
 	indTopic.clear();
 	indDifficulty.clear();
-	indRating.clear();
 	for (int i = 0; i < books.size(); i++) {
 		Literature& book = books[i];
 		indAuthor[book.getAuthor()].push_back(i);
@@ -24,7 +23,6 @@ void Library::remakeInd() {
 			indTopic[topic].push_back(i);
 		}
 		indDifficulty[book.getDifficulty()].push_back(i);
-		indRating[book.getRating()].push_back(i);
 	}
 }
 void Library::addBook(const Literature& b) {
@@ -87,16 +85,6 @@ std::vector<Literature> Library::findDifficulty(int d) {
 	}
 	return res;
 }
-std::vector<Literature> Library::findRating(float r) {
-	std::vector<Literature> res;
-	auto it = indRating.find(r);
-	if (it != indRating.end()) {
-		for (int i : it->second) {
-			res.push_back(books[i]);
-		}
-	}
-	return res;
-}
 std::vector<Literature> Library::findTitle(std::string& tit) {
 	std::vector<Literature> res;
 	for (auto& i : books) {
@@ -149,7 +137,6 @@ void Library::loadFile(const std::string& filename) {
 		std::string title = item.value("title", "Unknown");
 		std::string author = item.value("author", "Unknown");
 		int difficulty = item.value("difficulty", 0);
-		float rating = item.value("rating", 0.0f);
 		std::string desc = item.value("description", "");
 		int year = item.value("year", 0);
 		std::vector<std::string> topics;
@@ -161,7 +148,7 @@ void Library::loadFile(const std::string& filename) {
 			tags = item["tags"].get<std::vector<std::string>>();
 		}
 		OriginDate date(year);
-		Literature book(title, author, date, difficulty, rating, topics, tags, desc);
+		Literature book(title, author, date, difficulty, topics, tags, desc);
 		addBook(book);
 	}
 	std::cout << "Загружено книг: " << books.size() << std::endl;

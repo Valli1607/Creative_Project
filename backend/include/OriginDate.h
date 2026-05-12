@@ -14,9 +14,8 @@ public:
     OriginDate(int year);
     OriginDate();
     ~OriginDate();
-    int getYear() const { return year_; }
-    std::string toString() const;
-    friend std::ostream& operator<<(std::ostream& out, const OriginDate& date);
+    std::string getYear() const;
+    //friend std::ostream& operator<<(std::ostream& out, const OriginDate& date);
 };
 
 

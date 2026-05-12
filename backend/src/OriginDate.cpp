@@ -8,19 +8,14 @@
 OriginDate::OriginDate(int year): year_(year){}
 OriginDate::OriginDate() : year_(0){}
 OriginDate::~OriginDate() {}
-std::string OriginDate::toString() const {
+std::string OriginDate::getYear() const {
     if (year_ < 0) {
-        return std::to_string(-year_) + "г. до н.э.";
+        return std::to_string(-year_) + u8"г. до н.э.";
     }
     else if (year_ > 0) {
-        return std::to_string(year_) + "г. н.э";
+        return std::to_string(year_) + u8"г. н.э";
     }
     else {
-        return "0 г.";
+        return u8"0 г.";
     }
-}
-std::ostream& operator<<(std::ostream& out, const OriginDate& date) {
-     out << "[DEBUG] "; 
-    out << date.toString();
-    return out;
 }
