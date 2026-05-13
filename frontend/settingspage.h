@@ -33,6 +33,8 @@ signals:
     void preferredTopicsChanged(QStringList topics);
 
 private:
+
+
     QCheckBox* darkModeToggle;
     QComboBox* windowSizeBox;
     QSlider* fontSizeSlider;

@@ -1,7 +1,7 @@
 #include "searchpage.h"
 
-SearchPage::SearchPage(QWidget* parent)
-    : QWidget(parent)
+SearchPage::SearchPage(QWidget* parent, Recommender * recommender)
+    : QWidget(parent), backend(recommender)
 {
     layout = new QVBoxLayout(this);
 

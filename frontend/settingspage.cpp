@@ -1,7 +1,7 @@
 #include "settingspage.h"
 
-SettingsPage::SettingsPage(QWidget* parent)
-    : QWidget(parent)
+SettingsPage::SettingsPage(QWidget* parent, Recommender * recommender)
+    : QWidget(parent), backend(recommender)
 {
     setupUI();
     setupConnections();

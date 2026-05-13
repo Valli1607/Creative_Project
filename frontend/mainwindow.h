@@ -1,6 +1,6 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
-
+class Recommender {};
 #include <QMainWindow>
 
 #pragma once
@@ -12,6 +12,8 @@
 #include <QVBoxLayout>
 #include <QWidget>
 #include <QApplication>
+
+#include <QSettings>
 
 #include "homepage.h"
 #include "searchpage.h"
@@ -32,7 +34,12 @@ private:
 
     void openBook(const QString& title);
 
+    void loadSettings();
+    void setTheme(bool darkMode);
+
 private:
+    QSettings settings;
+
     QWidget* central;
     QHBoxLayout* rootLayout;
 
@@ -56,6 +63,8 @@ private:
 
     // navigation history
     QWidget* previousPage = nullptr;
+
+    std::unique_ptr<Recommender> backend;
 };
 
 #endif // MAINWINDOW_H

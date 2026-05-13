@@ -1,10 +1,28 @@
 #include "mainwindow.h"
 
 MainWindow::MainWindow(QWidget* parent)
-    : QMainWindow(parent)
+    : QMainWindow(parent), settings("ITProject", "LitLib")
 {
+    backend = std::make_unique<Recommender>();
     setupUI();
+    loadSettings();
     setupConnections();
+}
+
+void MainWindow::loadSettings() {
+    bool dark = settings.value("theme", false).toBool();
+    int fontSize = settings.value("fontSize", 10).toInt();
+    QSize size = settings.value("windowSize", QSize(1280, 720)).toSize();
+    bool fullscreen = settings.value("fullscreen", false).toBool();
+
+    resize(size);
+    QFont font = qApp->font();
+    font.setPointSize(fontSize);
+    qApp->setFont(font);
+
+    setTheme(dark);
+
+    if (fullscreen) showFullScreen();
 }
 
 void MainWindow::setupUI() {
@@ -44,6 +62,59 @@ void MainWindow::setupUI() {
     rootLayout->addWidget(sidebar);
     rootLayout->addWidget(stack);
     stack->setCurrentWidget(homePage);
+}
+
+void MainWindow::setTheme(bool darkMode) {
+    if (darkMode) {
+        qApp->setStyleSheet(R"(
+            QWidget {
+                background-color: #2b2b2b;
+                color: white;
+            }
+
+            QPushButton {
+                background-color: #3c3f41;
+                border: 1px solid #555;
+                padding: 6px;
+                border-radius: 6px;
+            }
+
+            QPushButton:hover {
+                background-color: #4b4f51;
+            }
+
+            QLineEdit {
+                background-color: #3c3f41;
+                border: 1px solid #555;
+                padding: 5px;
+                border-radius: 5px;
+            }
+)");
+    }
+    else {
+        qApp->setStyleSheet(R"(            QWidget {
+                background-color: white;
+                color: black;
+            }
+
+            QPushButton {
+                background-color: #e0e0e0;
+                border: 1px solid #aaa;
+                padding: 6px;
+                border-radius: 6px;
+            }
+
+            QPushButton:hover {
+                background-color: #d0d0d0;
+            }
+
+            QLineEdit {
+                background-color: white;
+                border: 1px solid #aaa;
+                padding: 5px;
+                border-radius: 5px;
+            })");
+    }
 }
 
 void MainWindow::setupConnections() {
@@ -113,69 +184,24 @@ void MainWindow::setupConnections() {
     });
 
     connect(settingsPage, &SettingsPage::themeChanged, this, [this] (bool darkMode) {
-        if (darkMode) {
-            qApp->setStyleSheet(R"(
-            QWidget {
-                background-color: #2b2b2b;
-                color: white;
-            }
-
-            QPushButton {
-                background-color: #3c3f41;
-                border: 1px solid #555;
-                padding: 6px;
-                border-radius: 6px;
-            }
-
-            QPushButton:hover {
-                background-color: #4b4f51;
-            }
-
-            QLineEdit {
-                background-color: #3c3f41;
-                border: 1px solid #555;
-                padding: 5px;
-                border-radius: 5px;
-            }
-)");
-        }
-        else {
-            qApp->setStyleSheet(R"(            QWidget {
-                background-color: white;
-                color: black;
-            }
-
-            QPushButton {
-                background-color: #e0e0e0;
-                border: 1px solid #aaa;
-                padding: 6px;
-                border-radius: 6px;
-            }
-
-            QPushButton:hover {
-                background-color: #d0d0d0;
-            }
-
-            QLineEdit {
-                background-color: white;
-                border: 1px solid #aaa;
-                padding: 5px;
-                border-radius: 5px;
-            })");
-        }
+        settings.setValue("theme", darkMode);
+        setTheme(darkMode);
     });
     connect(settingsPage, &SettingsPage::windowSizeChanged, this, [this] (QSize size) {
         resize(size);
+        settings.setValue("windowSize", size);
     });
     connect(settingsPage, &SettingsPage::fontSizeChanged, this, [this] (int size) {
         QFont font = qApp->font();
         font.setPointSize(size);
 
         qApp->setFont(font);
+        settings.setValue("fontSize", size);
     });
     connect(settingsPage, &SettingsPage::fullscreenToggled, this, [this] (bool enabled) {
         if (enabled) showFullScreen();
         else showNormal();
+        settings.setValue("fullscreen", enabled);
     });
     connect(settingsPage, &SettingsPage::preferredTagsChanged, this, [this] () {
         //ADD LOGIC TO CHANGE PREFERENCED TAGS
@@ -189,7 +215,7 @@ void MainWindow::openBook(const QString& title)
 {
     previousPage = stack->currentWidget();
 
-    auto book = backend.findBook(title); // assumed backend
+    auto book = backend->findTitle(title.toStdString()); // assumed backend
 
     bookPage->setBook(book);
 

@@ -10,22 +10,20 @@
 
 #include "bookarea.h"
 #include "User.h"
-
+class Recommender{};
 class HomePage : public QWidget
 {
     Q_OBJECT
 
 public:
-    explicit HomePage(QWidget* parent = nullptr);
-
-    void setUser(const UserProfile& user);
+    explicit HomePage(QWidget* parent = nullptr, Recommender * recommender = nullptr);
 
 signals:
     void searchRequested(QString query);
     void bookSelected(QString title);
 
 private:
-    UserProfile currentUser;
+    Recommender* backend;
 
     QLabel* greetingLabel;
     QLineEdit* searchBar;

@@ -1,7 +1,7 @@
 #include "homepage.h"
 
-HomePage::HomePage(QWidget* parent)
-    : QWidget(parent)
+HomePage::HomePage(QWidget* parent, Recommender * recommender)
+    : QWidget(parent), backend(recommender)
 {
     layout = new QVBoxLayout(this);
 
@@ -10,6 +10,14 @@ HomePage::HomePage(QWidget* parent)
     // -------------------
     greetingLabel = new QLabel("Welcome!", this);
     greetingLabel->setStyleSheet("font-size: 20px; font-weight: bold;");
+
+
+    greetingLabel->setText(
+        "Welcome, " +
+        QString::fromStdString(backend->getUsername())
+        );
+
+    recommendationsArea->setBooks(backend->getRecommendedBooks());
 
     // -------------------
     // Search bar
@@ -34,17 +42,4 @@ HomePage::HomePage(QWidget* parent)
     layout->addWidget(recommendationsArea);
 
     setLayout(layout);
-}
-
-void HomePage::setUser(const User& user)
-{
-    currentUser = user;
-
-    greetingLabel->setText(
-        "Welcome, " +
-        QString::fromStdString(user.getUsername())
-        );
-
-    // ONLY thing we assume exists
-    recommendationsArea->setBooks(user.getRecommendedBooks());
 }

@@ -67,7 +67,7 @@ void UserPage::onChangeUsernameClicked()
 
             usernameLabel->setText(newName);
 
-            updateAvatar()
+            updateAvatar();
 
             emit usernameChanged(newName);
         }
