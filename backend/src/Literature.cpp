@@ -29,10 +29,6 @@ void Literature::setDesc(const std::string& desc) { desc_ = desc; }
 
 
 
-
-
-
-
 std::ostream& operator<<(std::ostream& out, const Literature& l) {
 	out << "Title: " << l.getTitle()<<std::endl;
 	out << "Author: " << l.getAuthor() << std::endl;

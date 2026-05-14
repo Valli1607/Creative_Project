@@ -1,16 +1,43 @@
 #include"RecommenderSystem.h"
 #include<cmath>
 #include <fstream>
+#include<algorithm>
 #include <nlohmann/json.hpp>
 using json = nlohmann::json;
 Recommender::Recommender(Library* lib, UserProfile* us) : library(lib), user(us) {}
 Recommender::~Recommender() {}
+void Recommender::setUserName(const std::string& name) {
+	user->setName(name);
+}
+void Recommender::setUserTopics(const std::vector<std::string>& topics) {
+	user->getTopics() = topics;
+}
+void Recommender::setUserTags(const std::vector<std::string>& tags) {
+	user->getTags() = tags;
+}
 std::string Recommender::toLower(const std::string& str){
 	std::string result = str;
 	for (char& c : result) {
 		c = std::tolower(static_cast<unsigned char>(c));
 	}
 	return result;
+}
+bool Recommender::hasBook(const std::vector<Literature>& vec, const Literature& book) const{
+	return std::find_if(vec.begin(), vec.end(),
+		[&book](const Literature& b) {
+			return b.getTitle() == book.getTitle() &&
+				b.getAuthor() == book.getAuthor();
+		}) != vec.end();
+}
+void Recommender::removeBook(std::vector<Literature>& vec, const Literature& book){
+	auto it = std::find_if(vec.begin(), vec.end(),
+		[&book](const Literature& b) {
+			return b.getTitle() == book.getTitle() &&
+				b.getAuthor() == book.getAuthor();
+		});
+	if (it != vec.end()) {
+		vec.erase(it);
+	}
 }
 std::vector<float> Recommender::GetBook(const Literature& book, std::vector<std::string> unicA, std::vector<std::string> unicTop, std::vector<std::string> unicTags) {
 	std::vector<float> res;
@@ -68,6 +95,21 @@ std::vector<float> Recommender::getUserProfile() {
 			}
 		}
 		countB += 2;
+	}
+	for (int i = 0; i < user->getDisLiked().size(); i++) {
+		std::vector<float> vecBook = GetBook(user->getDisLiked()[i], unicA, unicTop, unicTags);
+		for (auto& val : vecBook) {
+			val *= -0.5f;
+		}
+		if (countB == 0) {
+			profile = vecBook;
+		}
+		else {
+			for (int j = 0; j < profile.size(); j++) {
+				profile[j] += vecBook[j];
+			}
+		}
+		countB += 1;
 	}
 	for (int i = 0; i < user->getHistory().size(); i++) {
 		std::vector<float> vecBook = GetBook(user->getHistory()[i], unicA, unicTop, unicTags);
@@ -142,12 +184,16 @@ std::vector<Literature> Recommender::recommend(int top) {
 	return res;
 }
 void Recommender::updatePreference(const Literature& likebook) {
-	user->addLiked(likebook);
-	for (const auto& topic : likebook.getTopics()) {
-		user->addTopic(topic);
+	auto& liked = user->getLiked();
+	auto& disliked = user->getDisLiked();
+	if (hasBook(liked, likebook)) {
+		removeBook(liked, likebook);
 	}
-	for (const auto& tag : likebook.getTags()) {
-		user->addTag(tag);
+	else {
+		liked.push_back(likebook);
+		if (hasBook(disliked, likebook)) {
+			removeBook(disliked, likebook);
+		}
 	}
 }
 std::vector<Literature> Recommender::search(const std::string query) {
@@ -192,6 +238,14 @@ void Recommender::saveUserData(const std::string& filename) const {
 			});
 	}
 	data["liked"] = likedArray;
+	json dislikedArray = json::array();
+	for (const auto& book : user->getDisLiked()) {
+		dislikedArray.push_back({
+			{"title", book.getTitle()},
+			{"author", book.getAuthor()}
+			});
+	}
+	data["disliked"] = dislikedArray;
 	json historyArray = json::array();
 	for (const auto& book : user->getHistory()) {
 		historyArray.push_back({
@@ -215,8 +269,18 @@ void Recommender::loadUserData(const std::string& filename) {
 			std::string title = item.value("title", "");
 			std::string author = item.value("author", "");
 			Literature book = findBookByTitleAndAuthor(title, author);
-			if (book.getTitle() != "Unknown") {  // если книга найдена
+			if (book.getTitle() != "Unknown") {
 				user->addLiked(book);
+			}
+		}
+	}
+	if (data.contains("disliked") && data["disliked"].is_array()) {
+		for (const auto& item : data["disliked"]) {
+			std::string title = item.value("title", "");
+			std::string author = item.value("author", "");
+			Literature book = findBookByTitleAndAuthor(title, author);
+			if (book.getTitle() != "Unknown") {
+				user->addDisLiked(book);
 			}
 		}
 	}
@@ -230,4 +294,80 @@ void Recommender::loadUserData(const std::string& filename) {
 			}
 		}
 	}
+}
+std::string Recommender::getUserName() const {
+	return user->getName();
+}
+std::vector<Literature> Recommender::getUserLiked() const {
+	return user->getLiked();
+}
+std::vector<Literature> Recommender::getUserHistory() const {
+	return user->getHistory();
+}
+std::vector < std::string > Recommender::getUserTopics() const {
+	return user->getTopics();
+}
+std::vector<std::string> Recommender::getUserTags() const {
+	return user->getTags();
+}
+std::vector<Literature> Recommender::searchByTitle(const std::string& title) const {
+	std::string tit = title;
+	return library->findTitle(tit);
+}
+std::vector<Literature> Recommender::searchByAuthor(const std::string& author) const {
+	std::string auth = author;
+	return library->findAuthor(auth);
+}
+std::vector<Literature> Recommender::searchByTopic(const std::string& topic) const {
+	std::string top = topic;
+	return library->findTopic(top);
+}
+std::vector<Literature> Recommender::searchByTag(const std::string& tag) const {
+	std::vector<Literature> result;
+	for (int i = 0; i < library->size(); ++i) {
+		const Literature& book = (*library)[i];
+		const auto& tags = book.getTags();
+		if (std::find(tags.begin(), tags.end(), tag) != tags.end()) {
+			result.push_back(book);
+		}
+	}
+	return result;
+}
+Literature Recommender::getBookByIndex(int index) const {
+	if (index >= 0 && index < library->size()) {
+		return (*library)[index];
+	}
+	return Literature();
+}
+std::vector<Literature> Recommender::getUserDisLiked() const {
+	return user->getDisLiked();
+}
+Literature Recommender::findBookTitleAuthor(const std::string& title, const std::string& author) const {
+	for (int i = 0; i < library->size(); ++i) {
+		const Literature& book = (*library)[i];
+		if (book.getTitle() == title && book.getAuthor() == author) {
+			return book;
+		}
+	}
+	return Literature();
+}
+void Recommender::addDisLiked(const Literature& book) {
+	auto& liked = user->getLiked();
+	auto& disliked = user->getDisLiked();
+
+	if (hasBook(disliked, book)) {
+		removeBook(disliked, book);
+	}
+	else {
+		disliked.push_back(book);
+		if (hasBook(liked, book)) {
+			removeBook(liked, book);
+		}
+	}
+}
+bool Recommender::isLiked(const Literature& book) const {
+	return hasBook(user->getLiked(), book);
+}
+bool Recommender::isDisliked(const Literature& book) const {
+	return hasBook(user->getDisLiked(), book);
 }

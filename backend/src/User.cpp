@@ -16,6 +16,12 @@ std::vector<Literature>& UserProfile::getHistory() {
 std::vector<Literature>& UserProfile::getLiked() {
 	return liked;
 }
+std::vector<Literature>& UserProfile::getDisLiked() {
+	return disliked;
+}
+void UserProfile::addDisLiked(const Literature& book) {
+	disliked.insert(disliked.begin(), book);
+}
 void UserProfile::addLiked(const Literature& book) {
 	liked.insert(liked.begin(), book);
 }
@@ -46,6 +52,12 @@ void UserProfile::delLiked(const Literature& book) {
 	auto it = std::find_if(liked.begin(), liked.end(), [&book](const Literature& b) { return b.getAuthor() == book.getAuthor() && b.getTitle() == book.getTitle(); });
 	if (it != liked.end()) {
 		liked.erase(it);
+	}
+}
+void UserProfile::delDisLiked(const Literature& book) {
+	auto it = std::find_if(disliked.begin(), disliked.end(), [&book](const Literature& b) { return b.getAuthor() == book.getAuthor() && b.getTitle() == book.getTitle(); });
+	if (it != disliked.end()) {
+		disliked.erase(it);
 	}
 }
 void UserProfile::delTopic(const Literature& book) {
