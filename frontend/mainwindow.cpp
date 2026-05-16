@@ -118,6 +118,10 @@ void MainWindow::setTheme(bool darkMode) {
 }
 
 void MainWindow::setupConnections() {
+    bookPage->isLikedFn = [this](std::string title) -> bool {
+        return backend->isLiked(title);
+    };
+
     connect(homeButton, &QPushButton::clicked,
             this, [this]()
             {
@@ -175,8 +179,9 @@ void MainWindow::setupConnections() {
                 }
             });
 
-    connect(bookPage, &BookPage::like, this, [this] () {
-        //ADD LOGIC OF LIKING/UNLIKING BOOKS IN USER
+    connect(bookPage, &BookPage::like, this, [this] (QString title) {
+        Literature book = backend->FIND_TITLE_SOMEHOW(title.toStdString());
+        backend->updatePreference(book);
     });
 
     connect(userPage, &UserPage::usernameChanged, this, [this] {
@@ -215,9 +220,11 @@ void MainWindow::openBook(const QString& title)
 {
     previousPage = stack->currentWidget();
 
-    auto book = backend->findTitle(title.toStdString()); // assumed backend
+    auto book = backend->FIND_TITLE_SOMEHOW(title.toStdString()); // assumed backend
 
     bookPage->setBook(book);
 
     stack->setCurrentWidget(bookPage);
+
+    backend->addToHistory(book);
 }

@@ -19,6 +19,7 @@ add_executable(${PROJECT_NAME}
     bookcard.h bookcard.cpp
     bookpage.h bookpage.cpp
     bookarea.h bookarea.cpp
+    getCover.h
 )
 
 target_link_libraries(ITproject_Frontend PRIVATE Qt6::Widgets)

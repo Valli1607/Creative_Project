@@ -44,6 +44,26 @@ void SettingsPage::setupUI()
     fullscreenToggle = new QCheckBox("Fullscreen", this);
     layout->addWidget(fullscreenToggle);
 
+    // =========================
+    // TAGS
+    // =========================
+    tagsList->clear();
+
+    for (const auto& tag : backend->getUserFavouriteTags())
+    {
+        tagsList->addItem(QString::fromStdString(tag));
+    }
+
+    // =========================
+    // TOPICS
+    // =========================
+    topicsList->clear();
+
+    for (const auto& topic : backend->getUserFavouriteTopics())
+    {
+        topicsList->addItem(QString::fromStdString(topic));
+    }
+
     // =====================
     // TAGS
     // =====================
@@ -200,24 +220,3 @@ void SettingsPage::setupConnections()
             });
 }
 
-void SettingsPage::loadFromUser(const UserProfile& user) {
-    // =========================
-    // TAGS
-    // =========================
-    tagsList->clear();
-
-    for (const auto& tag : user.getFavouriteTags())
-    {
-        tagsList->addItem(QString::fromStdString(tag));
-    }
-
-    // =========================
-    // TOPICS
-    // =========================
-    topicsList->clear();
-
-    for (const auto& topic : user.getFavouriteTopics())
-    {
-        topicsList->addItem(QString::fromStdString(topic));
-    }
-}
