@@ -1,16 +1,17 @@
 cmake_minimum_required(VERSION 3.20)
 project(Lit)
 
-set(CMAKE_CXX_STANDARD 14)
+set(CMAKE_CXX_STANDARD 17)
 
 set(HEADERS
     include/Library.h
     include/User.h
     include/OriginDate.h
     include/Literature.h
-    include/Lit.h)
+    include/Lit.h
+)
 
-set(SOURCE
+set(SOURCES
     src/Library.cpp
     src/Literature.cpp
     src/OriginDate.cpp)
@@ -18,8 +19,8 @@ set(SOURCE
 add_library(Lit
         STATIC
         ${HEADERS}
-        ${SOURCE})
+        ${SOURCES})
 
 target_include_directories(Lit PUBLIC
-        include
+        include/
 )

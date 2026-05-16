@@ -151,5 +151,5 @@ void Library::loadFile(const std::string& filename) {
 		Literature book(title, author, date, difficulty, topics, tags, desc);
 		addBook(book);
 	}
-	std::cout << "Загружено книг: " << books.size() << std::endl;
+	std::cout << "пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ: " << books.size() << std::endl;
 }
