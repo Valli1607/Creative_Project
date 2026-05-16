@@ -10,12 +10,13 @@ class Recommender {
 	float Similarity(const std::vector<float>& a, const std::vector<float>& b);
 	std::string toLower(const std::string& str);
 public:
-	Recommender(Library* lib,UserProfile* us);
+    Recommender();
+    Recommender(Library* lib, UserProfile* us);
 	~Recommender();
 
 	void setUserName(const std::string& name);
-	void setUserTopics(const std::vector < std::string>& top);
-	void setUserTags(const std::vector<std::string> tag);
+    void setUserTopics(const std::vector <std::string>& top);
+    void setUserTags(const std::vector<std::string>& tag);
 
 	void updatePreference(const Literature& likeBook);
 	void addDisLiked(const Literature& book);
@@ -32,7 +33,7 @@ public:
 	std::vector<Literature> getUserDisLiked() const;
 	std::vector<Literature> getUserHistory() const;
 	std::vector<std::string> getUserTopics() const;
-	std::vector < std::string > getUserTags() const;
+    std::vector <std::string> getUserTags() const;
 
 	std::vector<Literature> searchByTitle(const std::string& title) const;
 	std::vector<Literature> searchByAuthor(const std::string& author) const;
@@ -42,6 +43,6 @@ public:
 	Literature getBookByIndex(int index) const;
 	Literature findBookTitleAuthor(const std::string& title, const std::string& author) const;
 
-	bool hasBook(const std::vector<Literature>& vec, const Literature& book) const;
+    bool hasBook(const std::vector<Literature>& vec, const Literature book) const;
 	void removeBook(std::vector<Literature>& vec, const Literature& book);
 };

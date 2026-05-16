@@ -9,12 +9,16 @@ set(HEADERS
     include/OriginDate.h
     include/Literature.h
     include/Lit.h
+    include/RecommenderSystem.h
 )
 
 set(SOURCES
     src/Library.cpp
     src/Literature.cpp
-    src/OriginDate.cpp)
+    src/OriginDate.cpp
+    src/User.cpp
+    src/RecommenderSystem.cpp
+)
 
 add_library(Lit
         STATIC

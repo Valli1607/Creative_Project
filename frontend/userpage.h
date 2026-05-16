@@ -8,16 +8,15 @@
 #include <QHBoxLayout>
 
 #include "bookarea.h"
-#include "User.h"
+#include "Lit.h"
 
 class UserPage : public QWidget
 {
     Q_OBJECT
 
 public:
-    explicit UserPage(QWidget* parent = nullptr);
-
-    void setUser(const UserProfile& user);
+    explicit UserPage(QWidget* parent = nullptr, Recommender* recommender = nullptr);
+    void updLikesRuntime();
 
 signals:
     void usernameChanged(QString newName);
@@ -30,8 +29,6 @@ private:
     void updateAvatar();
 
 private:
-    UserProfile currentUser;
-
     QLabel* avatarLabel;
     QLabel* usernameLabel;
 
@@ -41,4 +38,6 @@ private:
     BookArea* likedBooksArea;
 
     QVBoxLayout* mainLayout;
+
+    Recommender* backend;
 };

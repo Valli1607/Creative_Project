@@ -1,6 +1,5 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
-class Recommender {};
 #include <QMainWindow>
 
 #pragma once

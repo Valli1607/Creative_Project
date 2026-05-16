@@ -13,6 +13,7 @@
 #include <QListWidget>
 #include <QStringList>
 #include <QPushButton>
+#include <QSettings>
 
 #include "Lit.h"
 
@@ -21,8 +22,7 @@ class SettingsPage : public QWidget
     Q_OBJECT
 
 public:
-    explicit SettingsPage(QWidget* parent = nullptr);
-    void loadFromUser(const UserProfile& user);
+    explicit SettingsPage(QWidget* parent = nullptr, Recommender * recommender = nullptr, const QSettings& settings = QSettings());
 
 signals:
     void themeChanged(bool darkMode);
@@ -34,6 +34,7 @@ signals:
 
 private:
 
+    Recommender* backend;
 
     QCheckBox* darkModeToggle;
     QComboBox* windowSizeBox;
@@ -54,6 +55,8 @@ private:
 
     void setupUI();
     void setupConnections();
+
+    void loadSettings(const QSettings& settings);
 };
 
 #endif // SETTINGSPAGE_H

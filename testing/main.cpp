@@ -2,9 +2,9 @@
 // Created by ritias on 24.04.2026.
 //
 #include "Lit.h"
-#include<fstream>
-#include<clocale>
-#include<string>
+#include <fstream>
+#include <clocale>
+#include <string>
 #include <windows.h>
 int main() {    
     SetConsoleOutputCP(CP_UTF8);

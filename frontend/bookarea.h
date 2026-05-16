@@ -7,6 +7,7 @@
 
 #include "bookcard.h"
 #include "Literature.h"
+#include "flowlayout.h"
 
 class BookArea : public QScrollArea
 {
@@ -15,14 +16,14 @@ class BookArea : public QScrollArea
 public:
     explicit BookArea(QWidget* parent = nullptr);
 
-    void setBooks(const QVector<Literature>& books);
+    void setBooks(const std::vector<Literature>& books);
 
 signals:
     void bookSelected(QString title);
 
 private:
     QWidget* container;
-    QGridLayout* layout;
+    FlowLayout* layout;
 
-    int columns = width() / 120; // adjust later for resize responsiveness
+    int columns = width() / 60; // adjust later for resize responsiveness
 };

@@ -1,7 +1,7 @@
 #pragma once
 #include <string>
 #include <vector>
-#include<iostream>
+#include <iostream>
 #include "Literature.h"
 
 class UserProfile {
@@ -13,7 +13,7 @@ private:
 	std::vector<Literature>	liked;
 	std::vector<Literature> disliked;
 public:
-	UserProfile() : username("") {}
+    UserProfile() : username("User") {}
 	~UserProfile() {}
 	std::string getName();
 	std::vector<std::string>& getTags();

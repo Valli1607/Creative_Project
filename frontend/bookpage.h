@@ -15,7 +15,7 @@ public:
 
     void setBook(const Literature& book);
 
-    std::function<bool(std::string)> isLikedFn;
+    std::function<bool(const Literature&)> isLikedFn;
 
 signals:
     void backRequested();
@@ -32,6 +32,10 @@ private:
     QWidget* tagsContainer;
 
     QPushButton* likeButton;
+    QPushButton* backBtn;
+
+    QLabel * topicsLabel;
+    QLabel * tagsLabel;
 };
 
 #endif // BOOKPAGE_H

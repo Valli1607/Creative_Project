@@ -4,8 +4,19 @@
 #include<algorithm>
 #include <nlohmann/json.hpp>
 using json = nlohmann::json;
-Recommender::Recommender(Library* lib, UserProfile* us) : library(lib), user(us) {}
-Recommender::~Recommender() {}
+Recommender::Recommender() {
+    library = new Library();
+    user = new UserProfile();
+    loadUserData("cache.json");
+}
+Recommender::Recommender(Library* lib, UserProfile* us) : library(lib), user(us) {
+    loadUserData("cache.json");
+}
+Recommender::~Recommender() {
+    saveUserData("cache.json");
+    delete library;
+    delete user;
+}
 void Recommender::setUserName(const std::string& name) {
 	user->setName(name);
 }
@@ -22,12 +33,9 @@ std::string Recommender::toLower(const std::string& str){
 	}
 	return result;
 }
-bool Recommender::hasBook(const std::vector<Literature>& vec, const Literature& book) const{
-	return std::find_if(vec.begin(), vec.end(),
-		[&book](const Literature& b) {
-			return b.getTitle() == book.getTitle() &&
-				b.getAuthor() == book.getAuthor();
-		}) != vec.end();
+bool Recommender::hasBook(const std::vector<Literature>& vec, const Literature book) const{
+    return std::find(vec.begin(), vec.end(),
+        book) != vec.end();
 }
 void Recommender::removeBook(std::vector<Literature>& vec, const Literature& book){
 	auto it = std::find_if(vec.begin(), vec.end(),
@@ -131,7 +139,7 @@ std::vector<float> Recommender::getUserProfile() {
 	}
 	return profile;
 }
-float Recommender::Similarity(const std::vector<float> a, const std::vector<float> b) {
+float Recommender::Similarity(const std::vector<float>& a, const std::vector<float>& b) {
 	if (a.size() != b.size() || a.empty()) return 0.0f;
 	float d=0.0f, A=0.0f, B=0.0f;
 	for (int i = 0; i < a.size(); i++) {
@@ -177,7 +185,7 @@ std::vector<Literature> Recommender::recommend(int top) {
 		}
 	}
 	std::sort(score.begin(), score.end(), [](const auto& a, const auto& b) { return a.first > b.first; });
-	int resCount = std::min(top, score.size());
+    int resCount = std::min(top, static_cast<int>(score.size()));
 	for (int i = 0; i < resCount; i++) {
 		res.push_back((*library)[score[i].second]);
 	}
@@ -228,6 +236,7 @@ std::vector<Literature> Recommender::search(const std::string query) {
 }
 void Recommender::saveUserData(const std::string& filename) const {
 	json data;
+    data["username"] = user->getName();
 	data["preferences_tags"] = user->getTags();
 	data["preferences_topics"] = user->getTopics();
 	json likedArray = json::array();
@@ -259,16 +268,23 @@ void Recommender::saveUserData(const std::string& filename) const {
 }
 void Recommender::loadUserData(const std::string& filename) {
 	std::ifstream file(filename);
-	if (!file.is_open()) return;
+    if (!file.is_open() || file.eof()) return;
 	json data;
-	file >> data;
+    try {
+        file >> data;
+    }
+    catch (...) {
+        data = json::object();
+    }
+
+    user->setName(data.value("username", "User"));
 	user->getTags() = data.value("preferences_tags", std::vector<std::string>());
 	user->getTopics() = data.value("preferences_topics", std::vector<std::string>());
 	if (data.contains("liked") && data["liked"].is_array()) {
 		for (const auto& item : data["liked"]) {
 			std::string title = item.value("title", "");
 			std::string author = item.value("author", "");
-			Literature book = findBookByTitleAndAuthor(title, author);
+            Literature book = findBookTitleAuthor(title, author);
 			if (book.getTitle() != "Unknown") {
 				user->addLiked(book);
 			}
@@ -278,7 +294,7 @@ void Recommender::loadUserData(const std::string& filename) {
 		for (const auto& item : data["disliked"]) {
 			std::string title = item.value("title", "");
 			std::string author = item.value("author", "");
-			Literature book = findBookByTitleAndAuthor(title, author);
+            Literature book = findBookTitleAuthor(title, author);
 			if (book.getTitle() != "Unknown") {
 				user->addDisLiked(book);
 			}
@@ -288,12 +304,12 @@ void Recommender::loadUserData(const std::string& filename) {
 		for (const auto& item : data["history"]) {
 			std::string title = item.value("title", "");
 			std::string author = item.value("author", "");
-			Literature book = findBookByTitleAndAuthor(title, author);
+            Literature book = findBookTitleAuthor(title, author);
 			if (book.getTitle() != "Unknown") {
 				user->addHistory(book);
 			}
 		}
-	}
+    }
 }
 std::string Recommender::getUserName() const {
 	return user->getName();

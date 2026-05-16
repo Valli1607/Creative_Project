@@ -8,22 +8,19 @@ HomePage::HomePage(QWidget* parent, Recommender * recommender)
     // -------------------
     // Greeting
     // -------------------
-    greetingLabel = new QLabel("Welcome!", this);
+    greetingLabel = new QLabel(this);
     greetingLabel->setStyleSheet("font-size: 20px; font-weight: bold;");
 
 
     greetingLabel->setText(
-        "Welcome, " +
-        QString::fromStdString(backend->getUsername())
-        );
+        "Добро пожаловать, " +
+        QString::fromStdString(backend->getUserName())
+        + "!");
 
-    recommendationsArea->setBooks(backend->getRecommendedBooks());
+    recommendationsArea = new BookArea(this);
 
-    // -------------------
-    // Search bar
-    // -------------------
     searchBar = new QLineEdit(this);
-    searchBar->setPlaceholderText("Search books...");
+    searchBar->setPlaceholderText("Поиск...");
 
     connect(searchBar, &QLineEdit::returnPressed,
             this, [this]()
@@ -31,15 +28,16 @@ HomePage::HomePage(QWidget* parent, Recommender * recommender)
                 emit searchRequested(searchBar->text());
             });
 
-    // -------------------
-    // Recommendations
-    // -------------------
-    recommendationsArea = new BookArea(this);
+    connect(recommendationsArea, &BookArea::bookSelected, this, [this](const QString title) {emit bookSelected(title);});
+
+
 
     layout->addWidget(greetingLabel);
     layout->addWidget(searchBar);
-    layout->addWidget(new QLabel("Recommendations"));
+    layout->addWidget(new QLabel("Рекомендации"));
     layout->addWidget(recommendationsArea);
 
     setLayout(layout);
+
+    recommendationsArea->setBooks(backend->recommend(20));
 }

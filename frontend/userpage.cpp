@@ -1,25 +1,30 @@
 #include "userpage.h"
+#include <QPainter>
+#include <QPainterPath>
+#include <QGradient>
+#include <QImage>
 
-UserPage::UserPage(QWidget* parent)
-    : QWidget(parent)
+UserPage::UserPage(QWidget* parent, Recommender* recommender)
+    : QWidget(parent), backend(recommender)
 {
     mainLayout = new QVBoxLayout(this);
+
+    usernameLabel = new QLabel();
+
 
     // -------------------
     // Avatar + username
     // -------------------
-    avatarLabel = new QLabel(this);
-    avatarLabel->setFixedSize(100, 100);
-    avatarLabel->setStyleSheet("background-color: gray; border-radius: 50px;");
-
-    usernameLabel = new QLabel("Username", this);
+    usernameLabel->setText(QString::fromStdString(backend->getUserName()));
 
     usernameEdit = new QLineEdit(this);
-    usernameEdit->setPlaceholderText("New username");
+    usernameEdit->setPlaceholderText("Новое имя...");
     usernameEdit->hide();
 
-    changeUsernameButton = new QPushButton("Change username", this);
+    changeUsernameButton = new QPushButton("Изменить имя", this);
 
+    avatarLabel = new QLabel(this);
+    avatarLabel->setFixedSize(100, 100);
     auto* headerLayout = new QHBoxLayout();
     headerLayout->addWidget(avatarLabel);
     headerLayout->addWidget(usernameLabel);
@@ -30,7 +35,12 @@ UserPage::UserPage(QWidget* parent)
     // Liked books area
     // -------------------
     likedBooksArea = new BookArea(this);
-    auto* likedHeader = new QLabel("Liked books");
+    likedBooksArea->setBooks(backend->getUserLiked());
+
+    connect(likedBooksArea, &BookArea::bookSelected, this, &UserPage::bookSelected);
+
+
+    auto* likedHeader = new QLabel("Любимые книги");
 
     mainLayout->addLayout(headerLayout);
     mainLayout->addWidget(likedHeader);
@@ -40,19 +50,8 @@ UserPage::UserPage(QWidget* parent)
 
     connect(changeUsernameButton, &QPushButton::clicked,
             this, &UserPage::onChangeUsernameClicked);
-}
-
-void UserPage::setUser(const UserProfile& user)
-{
-    currentUser = user;
-
-    usernameLabel->setText(QString::fromStdString(user.getUsername()));
 
     updateAvatar();
-
-    likedBooksArea->setBooks(user.getLikedBooks());
-
-    connect(likedBooksArea, &BookArea::bookSelected, this, &UserPage::bookSelected);
 }
 
 void UserPage::onChangeUsernameClicked()
@@ -63,13 +62,9 @@ void UserPage::onChangeUsernameClicked()
 
         if (!newName.isEmpty())
         {
-            currentUser.setUsername(newName.toStdString());
-
-            usernameLabel->setText(newName);
-
-            updateAvatar();
-
             emit usernameChanged(newName);
+            usernameLabel->setText(newName);
+            updateAvatar();
         }
 
         usernameEdit->hide();
@@ -81,18 +76,78 @@ void UserPage::onChangeUsernameClicked()
     }
 }
 
+void UserPage::updLikesRuntime() {
+    likedBooksArea->setBooks(backend->getUserLiked());
+}
+
 void UserPage::updateAvatar()
 {
     QString name = usernameLabel->text();
 
-    // simple deterministic placeholder (replace later with generator)
-    int hash = qHash(name) % 5;
+    quint32 h = static_cast<quint32>(qHash(name));
 
+    // -------------------------
+    // Base colors (stable)
+    // -------------------------
+    QColor c1(
+        (50 + (h % 200)) % 256,
+        (80 + ((h / 3) % 200)) % 256,
+        (120 + ((h / 7) % 200)) % 256
+        );
+
+    QColor c2 = c1.lighter(140);
+
+    // -------------------------
+    // Letter
+    // -------------------------
+    QString letter =
+        name.isEmpty()
+            ? "?"
+            : QString(name[0]).toUpper();
+
+    QFont font("Segoe UI", 40);
+
+    switch (h % 4)
+    {
+    case 0:
+        font.setBold(true);
+        break;
+    case 1:
+        font.setItalic(true);
+        break;
+    case 2:
+        font.setWeight(QFont::DemiBold);
+        font.setLetterSpacing(QFont::AbsoluteSpacing, 2);
+        break;
+    case 3:
+        font.setCapitalization(QFont::AllUppercase);
+        break;
+    }
+
+    avatarLabel->setFont(font);
+
+    // -------------------------
+    // Gradient stylesheet
+    // -------------------------
     QString style = QString(
-                        "background-color: rgb(%1, %2, %3); border-radius: 50px;"
-                        ).arg(50 + hash * 40)
-                        .arg(80 + hash * 30)
-                        .arg(120 + hash * 20);
+                        "border-radius: 50px;"
+                        "color: white;"
+                        "font-size: 45px;"
+                        "font-weight: bold;"
+                        "background: qlineargradient("
+                        "x1:0, y1:0, x2:1, y2:1,"
+                        "stop:0 rgb(%1,%2,%3),"
+                        "stop:1 rgb(%4,%5,%6)"
+                        ");"
+                        )
+                        .arg(c1.red()).arg(c1.green()).arg(c1.blue())
+                        .arg(c2.red()).arg(c2.green()).arg(c2.blue());
 
+    // -------------------------
+    // Apply
+    // -------------------------
+    avatarLabel->setFixedSize(100, 100);
+    avatarLabel->setAlignment(Qt::AlignCenter);
+    avatarLabel->setText(letter);
     avatarLabel->setStyleSheet(style);
 }

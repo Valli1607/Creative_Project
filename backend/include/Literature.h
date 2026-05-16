@@ -13,6 +13,11 @@ private:
 	std::vector<std::string> tags_;
 	std::string desc_;
 public:
+
+    bool operator==(const Literature& other) const {
+        return title_ == other.title_ && author_ == other.author_;
+        // optionally compare more fields if needed
+    }
 	Literature(std::string title_, std::string author_, const OriginDate& date_, int difficulty_, std::vector<std::string> topics_, std::vector<std::string> tags_, std::string desc_);
 	Literature();
 	~Literature();

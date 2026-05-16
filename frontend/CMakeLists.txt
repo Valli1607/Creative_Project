@@ -20,6 +20,8 @@ add_executable(${PROJECT_NAME}
     bookpage.h bookpage.cpp
     bookarea.h bookarea.cpp
     getCover.h
+    toQStringList.h
+    flowlayout.h flowlayout.cpp
 )
 
 target_link_libraries(ITproject_Frontend PRIVATE Qt6::Widgets)
@@ -36,6 +38,18 @@ target_link_libraries(${PROJECT_NAME}
     Lit
 )
 
-target_include_directories(Frontend PRIVATE
+configure_file(
+    "${CMAKE_SOURCE_DIR}/parsed_batch.jsonl"
+    "${CMAKE_CURRENT_BINARY_DIR}/parsed_batch.jsonl"
+    COPYONLY
+)
+
+configure_file(
+    "${CMAKE_SOURCE_DIR}/cache.json"
+    "${CMAKE_CURRENT_BINARY_DIR}/cache.json"
+    COPYONLY
+)
+
+target_include_directories(ITproject_Frontend PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/../backend/include
 )

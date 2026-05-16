@@ -16,12 +16,15 @@ void MainWindow::loadSettings() {
     bool fullscreen = settings.value("fullscreen", false).toBool();
 
     resize(size);
+
     QFont font = qApp->font();
     font.setPointSize(fontSize);
+    for (QWidget *widget : QApplication::allWidgets()) {
+        widget->setFont(font);
+    }
     qApp->setFont(font);
 
     setTheme(dark);
-
     if (fullscreen) showFullScreen();
 }
 
@@ -35,10 +38,10 @@ void MainWindow::setupUI() {
 
     sidebarLayout = new QVBoxLayout(sidebar);
 
-    homeButton = new QPushButton("Home");
-    searchButton = new QPushButton("Search");
-    userButton = new QPushButton("User");
-    settingsButton = new QPushButton("Settings");
+    homeButton = new QPushButton("Главная");
+    searchButton = new QPushButton("Поиск");
+    userButton = new QPushButton("Профиль");
+    settingsButton = new QPushButton("Настройки");
 
     sidebarLayout->addWidget(homeButton);
     sidebarLayout->addWidget(searchButton);
@@ -47,11 +50,15 @@ void MainWindow::setupUI() {
 
     stack = new QStackedWidget(this);
 
-    homePage = new HomePage(this);
-    searchPage = new SearchPage(this);
-    userPage = new UserPage(this);
-    settingsPage = new SettingsPage(this);
+    homePage = new HomePage(this, backend.get());
+    searchPage = new SearchPage(this, backend.get());
+    userPage = new UserPage(this, backend.get());
+    settingsPage = new SettingsPage(this, backend.get(), settings);
     bookPage = new BookPage(this);
+    bookPage->isLikedFn = [this](const Literature& book) -> bool {
+        qDebug() << backend->isLiked(book);
+        return backend->isLiked(book);
+    };
 
     stack->addWidget(homePage);
     stack->addWidget(searchPage);
@@ -118,9 +125,6 @@ void MainWindow::setTheme(bool darkMode) {
 }
 
 void MainWindow::setupConnections() {
-    bookPage->isLikedFn = [this](std::string title) -> bool {
-        return backend->isLiked(title);
-    };
 
     connect(homeButton, &QPushButton::clicked,
             this, [this]()
@@ -180,12 +184,14 @@ void MainWindow::setupConnections() {
             });
 
     connect(bookPage, &BookPage::like, this, [this] (QString title) {
-        Literature book = backend->FIND_TITLE_SOMEHOW(title.toStdString());
+        Literature book = backend->searchByTitle(title.toStdString())[0];
         backend->updatePreference(book);
+        bookPage->setBook(book);
+        userPage->updLikesRuntime();
     });
 
-    connect(userPage, &UserPage::usernameChanged, this, [this] {
-        //ADD LOGIC FOR CHANGING THE USERNAME
+    connect(userPage, &UserPage::usernameChanged, this, [this] (QString name) {
+        backend->setUserName(name.toStdString());
     });
 
     connect(settingsPage, &SettingsPage::themeChanged, this, [this] (bool darkMode) {
@@ -200,6 +206,11 @@ void MainWindow::setupConnections() {
         QFont font = qApp->font();
         font.setPointSize(size);
 
+        // Apply to all existing widgets
+        for (QWidget *widget : QApplication::allWidgets()) {
+            widget->setFont(font);
+        }
+
         qApp->setFont(font);
         settings.setValue("fontSize", size);
     });
@@ -208,11 +219,19 @@ void MainWindow::setupConnections() {
         else showNormal();
         settings.setValue("fullscreen", enabled);
     });
-    connect(settingsPage, &SettingsPage::preferredTagsChanged, this, [this] () {
-        //ADD LOGIC TO CHANGE PREFERENCED TAGS
+    connect(settingsPage, &SettingsPage::preferredTagsChanged, this, [this] (QStringList list) {
+        std::vector<std::string> vec;
+        for (auto& el : list) {
+            vec.push_back(el.toStdString());
+        }
+        backend->setUserTags(vec);
     });
-    connect(settingsPage, &SettingsPage::preferredTopicsChanged, this, [this] () {
-        //ADD LOGIC TO CHANGE PREFERENCED TOPICS
+    connect(settingsPage, &SettingsPage::preferredTopicsChanged, this, [this] (QStringList list) {
+        std::vector<std::string> vec;
+        for (auto& el : list) {
+            vec.push_back(el.toStdString());
+        }
+        backend->setUserTopics(vec);
     });
 }
 
@@ -220,7 +239,7 @@ void MainWindow::openBook(const QString& title)
 {
     previousPage = stack->currentWidget();
 
-    auto book = backend->FIND_TITLE_SOMEHOW(title.toStdString()); // assumed backend
+    auto book = backend->searchByTitle(title.toStdString())[0];
 
     bookPage->setBook(book);
 

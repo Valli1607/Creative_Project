@@ -9,8 +9,9 @@
 #include <QVBoxLayout>
 
 #include "bookarea.h"
-#include "User.h"
-class Recommender{};
+#include "Lit.h"
+
+
 class HomePage : public QWidget
 {
     Q_OBJECT

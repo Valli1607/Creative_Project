@@ -6,12 +6,13 @@ SearchPage::SearchPage(QWidget* parent, Recommender * recommender)
     layout = new QVBoxLayout(this);
 
     searchBar = new QLineEdit(this);
-    searchBar->setPlaceholderText("Search books...");
+    searchBar->setPlaceholderText("Поиск...");
 
-    titleLabel = new QLabel("Search results", this);
+    titleLabel = new QLabel("Результаты поиска", this);
     titleLabel->setStyleSheet("font-size: 18px; font-weight: bold;");
 
     resultsArea = new BookArea(this);
+    connect(resultsArea, &BookArea::bookSelected, this, [this](const QString title) {emit bookSelected(title);});
 
     connect(searchBar, &QLineEdit::returnPressed,
             this, [this]()
@@ -29,9 +30,9 @@ SearchPage::SearchPage(QWidget* parent, Recommender * recommender)
 
 void SearchPage::performSearch(const QString& query)
 {
-    titleLabel->setText("Search results for: " + query);
+    titleLabel->setText("Результаты поиска по запросу: " + query);
 
-    auto results = backend.search(query); // assumed future API
+    auto results = backend->search(query.toStdString()); // assumed future API
 
     resultsArea->setBooks(results);
 }

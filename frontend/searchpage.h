@@ -11,14 +11,14 @@
 #include <QVBoxLayout>
 
 #include "bookarea.h"
-#include "User.h"
+#include "Lit.h"
 
 class SearchPage : public QWidget
 {
     Q_OBJECT
 
 public:
-    explicit SearchPage(QWidget* parent = nullptr);
+    explicit SearchPage(QWidget* parent = nullptr, Recommender * backend = nullptr);
 
     //void setUser(const User& user);
     void performSearch(const QString& query);
@@ -35,5 +35,7 @@ private:
     BookArea* resultsArea;
 
     QVBoxLayout* layout;
+
+    Recommender* backend;
 };
 #endif // SEARCHPAGE_H

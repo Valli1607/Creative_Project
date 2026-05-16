@@ -13,7 +13,6 @@ private:
 public:
     OriginDate(int year);
     OriginDate();
-    ~OriginDate();
     std::string getYear() const;
     //friend std::ostream& operator<<(std::ostream& out, const OriginDate& date);
 };

@@ -1,9 +1,11 @@
 #include "settingspage.h"
+#include <QSettings>
 
-SettingsPage::SettingsPage(QWidget* parent, Recommender * recommender)
+SettingsPage::SettingsPage(QWidget* parent, Recommender * recommender, const QSettings& settings)
     : QWidget(parent), backend(recommender)
 {
     setupUI();
+    loadSettings(settings);
     setupConnections();
 }
 
@@ -14,7 +16,7 @@ void SettingsPage::setupUI()
     // =====================
     // DARK MODE
     // =====================
-    darkModeToggle = new QCheckBox("Dark Mode", this);
+    darkModeToggle = new QCheckBox("Тема", this);
     layout->addWidget(darkModeToggle);
 
     // =====================
@@ -25,7 +27,7 @@ void SettingsPage::setupUI()
     windowSizeBox->addItem("1280 x 720", QSize(1280, 720));
     windowSizeBox->addItem("1920 x 1080", QSize(1920, 1080));
 
-    layout->addWidget(new QLabel("Window Size"));
+    layout->addWidget(new QLabel("Разрешение"));
     layout->addWidget(windowSizeBox);
 
     // =====================
@@ -35,67 +37,54 @@ void SettingsPage::setupUI()
     fontSizeSlider->setRange(8, 24);
     fontSizeSlider->setValue(12);
 
-    layout->addWidget(new QLabel("Font Size"));
+    layout->addWidget(new QLabel("Размер шрифта"));
     layout->addWidget(fontSizeSlider);
 
     // =====================
     // FULLSCREEN
     // =====================
-    fullscreenToggle = new QCheckBox("Fullscreen", this);
+    fullscreenToggle = new QCheckBox("Полноэкранный режим", this);
     layout->addWidget(fullscreenToggle);
 
-    // =========================
-    // TAGS
-    // =========================
-    tagsList->clear();
 
-    for (const auto& tag : backend->getUserFavouriteTags())
+    // =====================
+    // TAGS
+    // =====================
+
+    layout->addWidget(new QLabel("Любимые теги"));
+
+    tagInput = new QLineEdit(this);
+    tagInput->setPlaceholderText("Ввод тега");
+
+    addTagButton = new QPushButton("Добавить тег", this);
+    removeTagButton = new QPushButton("Удалить выбранное", this);
+
+    tagsList = new QListWidget(this);
+    for (const auto& tag : backend->getUserTags())
     {
         tagsList->addItem(QString::fromStdString(tag));
     }
-
-    // =========================
-    // TOPICS
-    // =========================
-    topicsList->clear();
-
-    for (const auto& topic : backend->getUserFavouriteTopics())
-    {
-        topicsList->addItem(QString::fromStdString(topic));
-    }
-
-    // =====================
-    // TAGS
-    // =====================
-
-    layout->addWidget(new QLabel("Favourite Tags"));
-
-    tagInput = new QLineEdit(this);
-    tagInput->setPlaceholderText("Enter tag");
-
-    addTagButton = new QPushButton("Add Tag", this);
-    removeTagButton = new QPushButton("Remove Selected Tag", this);
-
-    tagsList = new QListWidget(this);
 
     layout->addWidget(tagInput);
     layout->addWidget(addTagButton);
     layout->addWidget(removeTagButton);
     layout->addWidget(tagsList);
 
-    // =====================
-    // TOPICS
-    // =====================
 
-    layout->addWidget(new QLabel("Favourite Topics"));
+    layout->addWidget(new QLabel("Любимые темы"));
 
     topicInput = new QLineEdit(this);
-    topicInput->setPlaceholderText("Enter topic");
+    topicInput->setPlaceholderText("Ввод темы");
 
-    addTopicButton = new QPushButton("Add Topic", this);
-    removeTopicButton = new QPushButton("Remove Selected Topic", this);
+    addTopicButton = new QPushButton("Добавить тему", this);
+    removeTopicButton = new QPushButton("Удалить выбранную тему", this);
 
     topicsList = new QListWidget(this);
+
+    for (const auto& topic : backend->getUserTopics())
+    {
+        topicsList->addItem(QString::fromStdString(topic));
+    }
 
     layout->addWidget(topicInput);
     layout->addWidget(addTopicButton);
@@ -103,6 +92,30 @@ void SettingsPage::setupUI()
     layout->addWidget(topicsList);
 
     setLayout(layout);
+}
+
+void SettingsPage::loadSettings(const QSettings& settings)
+{
+
+    // Dark mode
+    bool darkMode = settings.value("theme", false).toBool();
+    darkModeToggle->setChecked(darkMode);
+
+    // Window size
+    QSize savedSize = settings.value("windowSize", QSize(1280, 720)).toSize();
+    int index = windowSizeBox->findData(savedSize);
+    if (index >= 0)
+        windowSizeBox->setCurrentIndex(index);
+    else
+        windowSizeBox->setCurrentIndex(1); // fallback to 1280x720
+
+    // Font size
+    int fontSize = settings.value("fontSize", 12).toInt();
+    fontSizeSlider->setValue(fontSize);
+
+    // Fullscreen
+    bool fullscreen = settings.value("fullscreen", false).toBool();
+    fullscreenToggle->setChecked(fullscreen);
 }
 
 void SettingsPage::setupConnections()

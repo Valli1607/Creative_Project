@@ -26,7 +26,7 @@ public:
 	std::vector<Literature> findAuthor(std::string& aut);
 	std::vector<Literature> findTopic(std::string& top);
 	std::vector<Literature> findDifficulty(int);
-	std::vector<Literature> findTitle(std::string& tit);
+    std::vector<Literature> findTitle(std::string& tit);
 	std::vector<std::string> UnicAuthor();
 	std::vector<std::string> UnicTopics();
 	std::vector<std::string> UnicTags();

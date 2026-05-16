@@ -10,3 +10,4 @@
 #include "Literature.h"
 #include "OriginDate.h"
 #include "User.h"
+#include "RecommenderSystem.h"

@@ -3,10 +3,11 @@
 #include<algorithm>
 #include<fstream>
 #include<sstream>
+#include <exception>
 #include <nlohmann/json.hpp>
 using json = nlohmann::json;
 Library::Library() {
-	loadFile("parsed_batch.jsonl");
+    loadFile("parsed_batch.jsonl");
 }
 Library::Library(const std::string filename) {
 	loadFile(filename);
@@ -48,7 +49,7 @@ Literature& Library::operator[](int ind) {
 	if (ind >= 0 && ind < static_cast<int>(books.size())) {
 		return books[ind];
 	}
-	return Literature();
+    throw std::out_of_range("Index out of range");
 }
 void Library::print() {
 	for (auto i : books) {
@@ -87,7 +88,8 @@ std::vector<Literature> Library::findDifficulty(int d) {
 }
 std::vector<Literature> Library::findTitle(std::string& tit) {
 	std::vector<Literature> res;
-	for (auto& i : books) {
+    for (auto& i : books) {
+
 		if (i.getTitle() == tit) {
 			res.push_back(i);
 		}

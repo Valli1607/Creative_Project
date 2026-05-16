@@ -1,6 +1,9 @@
 #include "bookpage.h"
 #include <QLayout>
 #include <QPushButton>
+#include <QScrollArea>
+#include "toQStringList.h"
+#include "getCover.h"
 
 BookPage::BookPage(QWidget* parent)
     : QWidget(parent)
@@ -8,12 +11,12 @@ BookPage::BookPage(QWidget* parent)
     auto* mainLayout = new QVBoxLayout(this);
 
     // BACK BUTTON
-    auto* backBtn = new QPushButton("← Back");
+    backBtn = new QPushButton("← Назад");
     connect(backBtn, &QPushButton::clicked,
             this, &BookPage::backRequested);
 
     // LIKE BUTTON
-    auto* likeButton = new QPushButton();
+    likeButton = new QPushButton();
     connect(likeButton, &QPushButton::clicked, this, [this] () {emit like(titleLabel->text()); ;});
 
 
@@ -33,13 +36,32 @@ BookPage::BookPage(QWidget* parent)
     dateLabel = new QLabel;
     dateLabel->setAlignment(Qt::AlignCenter);
 
-    // DESCRIPTION
+    // Instead of adding descriptionLabel directly to the layout:
     descriptionLabel = new QLabel;
     descriptionLabel->setWordWrap(true);
+
+    QScrollArea* scrollArea = new QScrollArea;
+    scrollArea->setWidget(descriptionLabel);
+    scrollArea->setWidgetResizable(true);
+    scrollArea->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    scrollArea->setMinimumHeight(100);
+
 
     // TAGS AND TOPICS
     tagsContainer = new QWidget();
     topicsContainer = new QWidget();
+
+    tagsLabel = new QLabel(tagsContainer);
+    topicsLabel = new QLabel(topicsContainer);
+
+    tagsLabel->setWordWrap(true);
+    topicsLabel->setWordWrap(true);
+
+    auto* tagsLayout = new QVBoxLayout(tagsContainer);
+    auto* topicsLayout = new QVBoxLayout(topicsContainer);
+
+    tagsContainer->setLayout(tagsLayout);
+    topicsContainer->setLayout(topicsLayout);
 
     mainLayout->addWidget(backBtn);
     mainLayout->addWidget(coverLabel);
@@ -47,37 +69,29 @@ BookPage::BookPage(QWidget* parent)
     mainLayout->addWidget(authorLabel);
     mainLayout->addWidget(dateLabel);
     mainLayout->addWidget(likeButton);
-    mainLayout->addWidget(descriptionLabel);
+    mainLayout->addWidget(scrollArea);
+    tagsLayout->addWidget(tagsLabel);
+    topicsLayout->addWidget(topicsLabel);
+
     mainLayout->addWidget(topicsContainer);
     mainLayout->addWidget(tagsContainer);
-
     setLayout(mainLayout);
-}
-
-QPixmap getCover(const Literature& book) {} //STUB
-
-QStringList toQStringList(const std::vector<std::string>& vec)
-{
-    QStringList list;
-
-    for (const auto& s : vec)
-    {
-        list << QString::fromStdString(s);
-    }
-
-    return list;
 }
 
 void BookPage::setBook(const Literature& book) {
     curBook = book;
-    coverLabel->setPixmap(getCover(book)); // STUB
+    coverLabel->setPixmap(getCover(book));
     titleLabel->setText(QString::fromStdString(book.getTitle()));
     authorLabel->setText(QString::fromStdString(book.getAuthor()));
-    dateLabel->setText(QString::fromStdString("abba" /* NEED DATE GETTER*/));
+    dateLabel->setText(QString::fromUtf8(book.getDate().getYear().c_str()));
     descriptionLabel->setText(QString::fromStdString(book.getDesc()));
 
-    QString tagsText = toQStringList(book.getTags()).join("  •  ");
-    QString topicsText = toQStringList(book.getTopics()).join("  •  ");
+    tagsLabel->setText("Темы: " +
+                       intoQStringList(book.getTags()).join("  • ")
+                       );
 
-    likeButton->setText(isLikedFn(book.getTitle()) ? "♥" : "♡");
+    topicsLabel->setText("Теги: " +
+                         intoQStringList(book.getTopics()).join("  • ")
+                         );
+    likeButton->setText(isLikedFn(book) ? "♥" : "♡");
 }

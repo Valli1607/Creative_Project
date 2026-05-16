@@ -1,6 +1,8 @@
 #include"User.h"
 #include<iostream>
 #include<string>
+#include <vector>
+#include <algorithm>
 std::string UserProfile::getName() {
 	return username;
 }
@@ -33,7 +35,7 @@ void UserProfile::addHistory(const Literature& book) {
 }
 void UserProfile::addTopic(const Literature& book) {
 	for (const auto& it : book.getTopics()) {
-		if (std::find(preferences_topics.begin(), preferences_topics.end(), it) == preferences_topics.end()) {
+        if (std::find(preferences_topics.begin(), preferences_topics.end(), it) == preferences_topics.end()) {
 			preferences_topics.insert(preferences_topics.begin(), it);
 		}
 	}
