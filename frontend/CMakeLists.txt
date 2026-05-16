@@ -35,3 +35,7 @@ target_link_libraries(${PROJECT_NAME}
     Qt6::Widgets
     Lit
 )
+
+target_include_directories(Frontend PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/../backend/include
+)
