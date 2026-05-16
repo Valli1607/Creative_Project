@@ -56,7 +56,7 @@ void Library::print() {
 		std::cout << "Title: " << i.getTitle() << ", Author: " << i.getAuthor() << std::endl;
 	}
 }
-std::vector<Literature> Library::findAuthor(std::string& aut) {
+std::vector<Literature> Library::findAuthor(const std::string& aut) {
 	std::vector<Literature> res;
 	auto it = indAuthor.find(aut);
 	if (it != indAuthor.end()) {
@@ -66,7 +66,7 @@ std::vector<Literature> Library::findAuthor(std::string& aut) {
 	}
 	return res;
 }
-std::vector<Literature> Library::findTopic(std::string& top) {
+std::vector<Literature> Library::findTopic(const std::string& top) {
 	std::vector<Literature> res;
 	auto it = indTopic.find(top);
 	if (it != indTopic.end()) {
@@ -86,7 +86,7 @@ std::vector<Literature> Library::findDifficulty(int d) {
 	}
 	return res;
 }
-std::vector<Literature> Library::findTitle(std::string& tit) {
+std::vector<Literature> Library::findTitle(const std::string& tit) {
 	std::vector<Literature> res;
     for (auto& i : books) {
 
@@ -153,5 +153,5 @@ void Library::loadFile(const std::string& filename) {
 		Literature book(title, author, date, difficulty, topics, tags, desc);
 		addBook(book);
 	}
-	std::cout << "��������� ����: " << books.size() << std::endl;
+    //std::cout << "��������� ����: " << books.size() << std::endl;
 }

@@ -111,10 +111,46 @@ static QMap<std::string, QColor> topicColors = {
     {"Индустриализация", QColor("#1D3557")},
     {"Индустриальная революция", QColor("#457B9D")},
     {"Технологический прогресс", QColor("#219EBC")},
+
+
+    // =========================
+    // REVOLUTION / POLITICS
+    // =========================
+    {"Русская революция", QColor("#8B0000")},
+    {"Социализм", QColor("#B22222")},
+    // =========================
+    // EUROPE / HISTORY
+    // =========================
+    {"Европейская история", QColor("#355070")},
+    {"Итальянская история", QColor("#F4A261")},
+    {"Славянские народы", QColor("#4A5568")},
+
+    // =========================
+    // MODERNITY / SYSTEMS
+    // =========================
+    {"Глобализация", QColor("#2A9D8F")},
+    {"Индустриальная революция", QColor("#457B9D")},
+
+    // =========================
+    // PHILOSOPHY
+    // =========================
+    {"Политическая философия", QColor("#3A0CA3")},
+
+    // =========================
+    // CULTURAL / CLASSICAL ERA
+    // =========================
+    {"Ренессанс", QColor("#E76F51")},
+
+    // =========================
+    // MYTH / SYMBOLIC SYSTEMS
+    // =========================
+    {"Мифология", QColor("#B08968")}
 };
 
 static QPixmap getCover(const Literature& book) {
     QColor bg = topicColors.value(book.getTopics()[0], QColor("#444444"));
+    if (bg == QColor("#444444")) QColor bg = topicColors.value(book.getTopics()[1], QColor("#444444"));
+    if (bg == QColor("#444444")) QColor bg = topicColors.value(book.getTopics()[2], QColor("#444444"));
 
     int brightness = bg.red() * 0.299 + bg.green() * 0.587 + bg.blue() * 0.114;
     QColor txt = brightness > 186 ? Qt::black : Qt::white;
