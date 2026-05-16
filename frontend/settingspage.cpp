@@ -16,7 +16,7 @@ void SettingsPage::setupUI()
     // =====================
     // DARK MODE
     // =====================
-    darkModeToggle = new QCheckBox("Тема", this);
+    darkModeToggle = new QCheckBox("Тёмная тема", this);
     layout->addWidget(darkModeToggle);
 
     // =====================
