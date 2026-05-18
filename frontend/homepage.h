@@ -18,6 +18,7 @@ class HomePage : public QWidget
 
 public:
     explicit HomePage(QWidget* parent = nullptr, Recommender * recommender = nullptr);
+    void recommend(int n);
 
 signals:
     void searchRequested(QString query);
