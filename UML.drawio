@@ -1,0 +1,419 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.2.5 Chrome/138.0.7204.251 Electron/37.6.1 Safari/537.36" version="28.2.5">
+  <diagram name="Page-1" id="1UxkJYePGDcdnlORfsMM">
+    <mxGraphModel dx="5822" dy="2448" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-1" value="Literature" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="-800" y="880" width="400" height="600" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-2" value="&lt;span class=&quot;&quot;&gt;-title_: std::string&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-author_: std::string&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-date_: OriginDate&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-difficulty_: int&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-topics_: std::vector&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;lt;std::string&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-tags_: std::vector&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;lt;std::string&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-desc_: std::string&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=16;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-1">
+          <mxGeometry y="26" width="400" height="154" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-3" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontSize=16;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-1">
+          <mxGeometry y="180" width="400" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-4" value="&lt;span class=&quot;&quot;&gt;+operator==(const Literature&amp;amp; other): bool {const}&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+Literature(title_: std::string, author_: std::string, date_: const OriginDate&amp;amp;, difficulty_: int, topics_: std::vector&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;lt;std::string&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;, tags_: std::vector&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;lt;std::string&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;, desc_: std::string)&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+Literature()&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+~Literature()&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+getTitle(): std::string {const}&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+getAuthor(): std::string {const}&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+getDate(): OriginDate {const}&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+getDifficulty(): int {const}&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+getTopics(): std::vector&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;lt;std::string&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;nbsp;{const}&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+getTags(): std::vector&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;lt;std::string&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;nbsp;{const}&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+getDesc(): std::string {const}&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+setTitle(title_: const std::string&amp;amp;)&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+setAuthor(author_: const std::string&amp;amp;)&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+setDate(date_: const OriginDate&amp;amp;)&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+setDifficulty(difficulty_: int)&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+setTopics(topics_: const std::vector&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;lt;std::string&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;amp;)&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+setTags(tags_: const std::vector&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;lt;std::string&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;amp;)&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+setDesc(desc_: const std::string&amp;amp;)&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=16;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-1">
+          <mxGeometry y="188" width="400" height="412" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-5" value="Library" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="-330" y="1510" width="370" height="560" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-6" value="&lt;span class=&quot;&quot;&gt;-books: std::vector&lt;/span&gt;&lt;span class=&quot;ds-markdown-html&quot;&gt;&amp;lt;Literature&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-indAuthor: std::map&amp;lt;std::string, std::vector&lt;/span&gt;&lt;span class=&quot;ds-markdown-html&quot;&gt;&amp;lt;int&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-indTopic: std::map&amp;lt;std::string, std::vector&lt;/span&gt;&lt;span class=&quot;ds-markdown-html&quot;&gt;&amp;lt;int&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-indDifficulty: std::map&amp;lt;int, std::vector&lt;/span&gt;&lt;span class=&quot;ds-markdown-html&quot;&gt;&amp;lt;int&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;gt;&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=16;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-5">
+          <mxGeometry y="26" width="370" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-7" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontSize=16;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-5">
+          <mxGeometry y="110" width="370" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-8" value="&lt;span class=&quot;&quot;&gt;-remakeInd()&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+Library()&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+~Library()&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+Library(filename: const std::string)&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+addBook(book: const Literature&amp;amp;)&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+RemoveBook(int)&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+size(): int&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+empty(): bool&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+clear()&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+operator[]()&lt;/span&gt;&lt;a rel=&quot;noreferrer&quot; target=&quot;_blank&quot; href=&quot;https://int&quot;&gt;&lt;/a&gt;&lt;span class=&quot;&quot;&gt;: Literature&amp;amp;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+print()&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+findAuthor(aut: const std::string&amp;amp;): std::vector&lt;/span&gt;&lt;span class=&quot;ds-markdown-html&quot;&gt;&amp;lt;Literature&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+findTopic(top: const std::string&amp;amp;): std::vector&lt;/span&gt;&lt;span class=&quot;ds-markdown-html&quot;&gt;&amp;lt;Literature&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+findDifficulty(int): std::vector&lt;/span&gt;&lt;span class=&quot;ds-markdown-html&quot;&gt;&amp;lt;Literature&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+findTitle(tit: const std::string&amp;amp;): std::vector&lt;/span&gt;&lt;span class=&quot;ds-markdown-html&quot;&gt;&amp;lt;Literature&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+UnicAuthor(): std::vector&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;lt;std::string&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+UnicTopics(): std::vector&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;lt;std::string&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+UnicTags(): std::vector&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;lt;std::string&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+loadFile(filename: const std::string&amp;amp;)&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=16;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-5">
+          <mxGeometry y="118" width="370" height="442" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-9" value="Recommender" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="130" y="880" width="610" height="760" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-10" value="&lt;span class=&quot;&quot;&gt;-library: Library*&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-user: UserProfile*&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=16;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-9">
+          <mxGeometry y="26" width="610" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-11" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontSize=16;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-9">
+          <mxGeometry y="70" width="610" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-12" value="&lt;span class=&quot;&quot;&gt;-GetBook(book: const Literature&amp;amp;, unicA: std::vector&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;lt;std::string&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;, unicTop: std::vector&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;lt;std::string&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;, unicTags: std::vector&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;lt;std::string&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;): std::vector&lt;/span&gt;&lt;span class=&quot;ds-markdown-html&quot;&gt;&amp;lt;float&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-getUserProfile(): std::vector&lt;/span&gt;&lt;span class=&quot;ds-markdown-html&quot;&gt;&amp;lt;float&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-Similarity(a: const std::vector&lt;/span&gt;&lt;span class=&quot;ds-markdown-html&quot;&gt;&amp;lt;float&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;amp;, b: const std::vector&lt;/span&gt;&lt;span class=&quot;ds-markdown-html&quot;&gt;&amp;lt;float&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;amp;): float&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-toLower(str: const std::string&amp;amp;): std::string&lt;/span&gt;&lt;div&gt;&lt;span class=&quot;&quot;&gt;&lt;span class=&quot;&quot;&gt;+Recommender()&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+Recommender(lib: Library&lt;/span&gt;&lt;em&gt;&lt;span class=&quot;&quot;&gt;, us: UserProfile&lt;/span&gt;&lt;/em&gt;&lt;span class=&quot;&quot;&gt;)&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+~Recommender()&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+setUserName(name: const std::string&amp;amp;)&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+setUserTopics(top: const std::vector&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;lt;std::string&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;amp;)&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+setUserTags(tag: const std::vector&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;lt;std::string&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;amp;)&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+updatePreference(likeBook: const Literature&amp;amp;)&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+addDisLiked(book: const Literature&amp;amp;)&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+isLiked(book: const Literature&amp;amp;): bool&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+isDisliked(book: const Literature&amp;amp;): bool&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+addToHistory(book: const Literature&amp;amp;)&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+saveUserData(filename: const std::string&amp;amp;)&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+loadUserData(filename: const std::string&amp;amp;)&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+recommend(top: int): std::vector&lt;/span&gt;&lt;span class=&quot;ds-markdown-html&quot;&gt;&amp;lt;Literature&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+search(query: const std::string): std::vector&lt;/span&gt;&lt;span class=&quot;ds-markdown-html&quot;&gt;&amp;lt;Literature&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+getUserName(): std::string&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+getUserLiked(): std::vector&lt;/span&gt;&lt;span class=&quot;ds-markdown-html&quot;&gt;&amp;lt;Literature&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+getUserDisLiked(): std::vector&lt;/span&gt;&lt;span class=&quot;ds-markdown-html&quot;&gt;&amp;lt;Literature&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+getUserHistory(): std::vector&lt;/span&gt;&lt;span class=&quot;ds-markdown-html&quot;&gt;&amp;lt;Literature&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+getUserTopics(): std::vector&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;lt;std::string&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+getUserTags(): std::vector&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;lt;std::string&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+searchByTitle(title: const std::string&amp;amp;): std::vector&lt;/span&gt;&lt;span class=&quot;ds-markdown-html&quot;&gt;&amp;lt;Literature&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+searchByAuthor(author: const std::string&amp;amp;): std::vector&lt;/span&gt;&lt;span class=&quot;ds-markdown-html&quot;&gt;&amp;lt;Literature&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+searchByTopic(topic: const std::string&amp;amp;): std::vector&lt;/span&gt;&lt;span class=&quot;ds-markdown-html&quot;&gt;&amp;lt;Literature&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+searchByTag(tag: const std::string&amp;amp;): std::vector&lt;/span&gt;&lt;span class=&quot;ds-markdown-html&quot;&gt;&amp;lt;Literature&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+getBookByIndex(index: int): Literature&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+findBookTitleAuthor(title: const std::string&amp;amp;, author: const std::string&amp;amp;): Literature&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+hasBook(vec: const std::vector&lt;/span&gt;&lt;span class=&quot;ds-markdown-html&quot;&gt;&amp;lt;Literature&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;amp;, book: const Literature): bool&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+removeBook(vec: std::vector&lt;/span&gt;&lt;span class=&quot;ds-markdown-html&quot;&gt;&amp;lt;Literature&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;amp;, book: const Literature&amp;amp;)&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=16;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-9">
+          <mxGeometry y="78" width="610" height="682" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-13" value="OriginDate" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="-1080" y="940" width="200" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-14" value="- year_ : int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=16;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-13">
+          <mxGeometry y="26" width="200" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-15" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontSize=16;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-13">
+          <mxGeometry y="60" width="200" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-16" value="&lt;span class=&quot;&quot;&gt;+OriginDate(year: int)&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+OriginDate()&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+getYear(): std::string {const}&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=16;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-13">
+          <mxGeometry y="68" width="200" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-17" value="UserProfile" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="-291" y="880" width="300" height="600" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-18" value="&lt;span class=&quot;&quot;&gt;-username: std::string&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-preferences_tags: std::vector&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;lt;std::string&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-preferences_topics: std::vector&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;lt;std::string&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-history: std::vector&lt;/span&gt;&lt;span class=&quot;ds-markdown-html&quot;&gt;&amp;lt;Literature&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-liked: std::vector&lt;/span&gt;&lt;span class=&quot;ds-markdown-html&quot;&gt;&amp;lt;Literature&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-disliked: std::vector&lt;/span&gt;&lt;span class=&quot;ds-markdown-html&quot;&gt;&amp;lt;Literature&amp;gt;&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=16;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-17">
+          <mxGeometry y="26" width="300" height="164" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-19" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontSize=16;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-17">
+          <mxGeometry y="190" width="300" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-20" value="&lt;span class=&quot;&quot;&gt;+UserProfile()&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+~UserProfile()&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+getName(): std::string&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+getTags(): std::vector&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;lt;std::string&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;amp;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+getTopics(): std::vector&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;lt;std::string&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;amp;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+getHistory(): std::vector&lt;/span&gt;&lt;span class=&quot;ds-markdown-html&quot;&gt;&amp;lt;Literature&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;amp;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+getLiked(): std::vector&lt;/span&gt;&lt;span class=&quot;ds-markdown-html&quot;&gt;&amp;lt;Literature&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;amp;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+getDisLiked(): std::vector&lt;/span&gt;&lt;span class=&quot;ds-markdown-html&quot;&gt;&amp;lt;Literature&amp;gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&amp;amp;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+addDisLiked(book: const Literature&amp;amp;)&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+addLiked(book: const Literature&amp;amp;)&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+addHistory(book: const Literature&amp;amp;)&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+addTopic(book: const Literature&amp;amp;)&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+addTag(book: const Literature&amp;amp;)&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+setName(name: std::string)&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+delDisLiked(book: const Literature&amp;amp;)&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+delLiked(book: const Literature&amp;amp;)&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+delTopic(book: const Literature&amp;amp;)&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+delTag(book: const Literature&amp;amp;)&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+delTopic(top: const std::string)&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;+delTag(tag: const std::string)&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=16;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-17">
+          <mxGeometry y="198" width="300" height="402" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-22" value="BookArea" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="2225" y="782" width="280" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-23" value="&lt;span class=&quot;&quot;&gt;-container: QWidget*&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-layout: FlowLayout*&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-columns: int&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=14;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-22">
+          <mxGeometry y="26" width="280" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-24" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontSize=14;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-22">
+          <mxGeometry y="80" width="280" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-25" value="&lt;div&gt;+BookArea(parent: QWidget* = nullptr)&lt;/div&gt;&lt;div&gt;+setBooks(books: const std::vector&amp;lt;Literature&amp;gt;&amp;amp;)&lt;/div&gt;&lt;div&gt;&amp;lt;&amp;lt;signal&amp;gt;&amp;gt; bookSelected(title : QSTring)&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=14;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-22">
+          <mxGeometry y="88" width="280" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-26" value="QScrollArea" style="html=1;whiteSpace=wrap;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="2625" y="820" width="80" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-27" value="FlowLayout" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="2200" y="342" width="330" height="370" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-28" value="&lt;div&gt;-itemList: QList&amp;lt;QLayoutItem*&amp;gt;&lt;/div&gt;&lt;div&gt;-m_hSpace: int&lt;/div&gt;&lt;div&gt;-m_vSpace: int&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=14;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-27">
+          <mxGeometry y="26" width="330" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-29" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontSize=14;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-27">
+          <mxGeometry y="90" width="330" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-30" value="&lt;div&gt;+FlowLayout(parent: QWidget* = nullptr, margin: int = -1, hSpacing: int = -1, vSpacing: int = -1)&lt;/div&gt;&lt;div&gt;+~FlowLayout()&lt;/div&gt;&lt;div&gt;+addItem(item: QLayoutItem*)&lt;/div&gt;&lt;div&gt;+horizontalSpacing(): int {const}&lt;/div&gt;&lt;div&gt;+verticalSpacing(): int {const}&lt;/div&gt;&lt;div&gt;+expandingDirections(): Qt::Orientations {const}&lt;/div&gt;&lt;div&gt;+hasHeightForWidth(): bool&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;{const}&lt;/span&gt;&lt;/div&gt;&lt;div&gt;+heightForWidth(int): int&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;{const}&lt;/span&gt;&lt;/div&gt;&lt;div&gt;+count(): int&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;{const}&lt;/span&gt;&lt;/div&gt;&lt;div&gt;+itemAt(index: int): QLayoutItem*&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;{const}&lt;/span&gt;&lt;/div&gt;&lt;div&gt;+takeAt(index: int): QLayoutItem*&lt;/div&gt;&lt;div&gt;+minimumSize(): QSize&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;{const}&lt;/span&gt;&lt;/div&gt;&lt;div&gt;+sizeHint(): QSize&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;{const}&lt;/span&gt;&lt;/div&gt;&lt;div&gt;+setGeometry(rect: const QRect&amp;amp;)&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;-doLayout(rect: const QRect&amp;amp;, testOnly: bool): int&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;{const}&lt;/span&gt;&lt;/div&gt;&lt;div&gt;-smartSpacing(pm: QStyle::PixelMetric): int&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;{const}&lt;/span&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=14;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-27">
+          <mxGeometry y="98" width="330" height="272" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-31" value="QLayout" style="html=1;whiteSpace=wrap;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="2665" y="385" width="70" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-32" value="BookCard" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="2236" y="1012" width="260" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-33" value="&lt;div&gt;-coverLabel: QLabel*&lt;/div&gt;&lt;div&gt;-titleLabel: QLabel*&lt;/div&gt;&lt;div&gt;-authorLabel: QLabel*&lt;/div&gt;&lt;div&gt;-topicsLabel: QLabel*&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=14;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-32">
+          <mxGeometry y="26" width="260" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-34" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontSize=14;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-32">
+          <mxGeometry y="100" width="260" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-35" value="&lt;div&gt;+BookCard(title: const QString&amp;amp;, author: const QString&amp;amp;, cover: const QPixmap&amp;amp;, topics: const QStringList&amp;amp;, parent: QWidget* = nullptr)&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&amp;lt;&amp;lt;signal&amp;gt;&amp;gt; clicked(title : QString)&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;#mousePressEvent(event: QMouseEvent*)&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=14;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-32">
+          <mxGeometry y="108" width="260" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-36" value="QWidget" style="html=1;whiteSpace=wrap;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="2329" y="1292" width="80" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-37" value="MainWindow" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="882" width="280" height="440" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-38" value="&lt;span class=&quot;&quot;&gt;-settings: QSettings&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-central: QWidget*&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-rootLayout: QHBoxLayout*&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-sidebar: QWidget*&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-sidebarLayout: QVBoxLayout*&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-homeButton: QPushButton*&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-searchButton: QPushButton*&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-userButton: QPushButton*&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-settingsButton: QPushButton*&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-stack: QStackedWidget*&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-homePage: HomePage*&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-searchPage: SearchPage*&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-userPage: UserPage*&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-settingsPage: SettingsPage*&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-bookPage: BookPage*&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-previousPage: QWidget* = nullptr&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-backend: std::unique_ptr&lt;/span&gt;&lt;span class=&quot;ds-markdown-html&quot;&gt;&amp;lt;Recommender&amp;gt;&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=14;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-37">
+          <mxGeometry y="26" width="280" height="294" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-39" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontSize=14;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-37">
+          <mxGeometry y="320" width="280" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-40" value="&lt;span class=&quot;&quot;&gt;+MainWindow(parent: QWidget* = nullptr)&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-setupUI()&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-setupConnections()&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-openBook(title: const QString&amp;amp;)&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-loadSettings()&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;&quot;&gt;-setTheme(darkMode: bool)&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=14;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-37">
+          <mxGeometry y="328" width="280" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-41" value="BookPage" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1480" y="532" width="330" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-42" value="&lt;div&gt;-curBook: Literature&lt;/div&gt;&lt;div&gt;-coverLabel: QLabel*&lt;/div&gt;&lt;div&gt;-titleLabel: QLabel*&lt;/div&gt;&lt;div&gt;-authorLabel: QLabel*&lt;/div&gt;&lt;div&gt;-dateLabel: QLabel*&lt;/div&gt;&lt;div&gt;-descriptionLabel: QLabel*&lt;/div&gt;&lt;div&gt;-topicsContainer: QWidget*&lt;/div&gt;&lt;div&gt;-tagsContainer: QWidget*&lt;/div&gt;&lt;div&gt;-likeButton: QPushButton*&lt;/div&gt;&lt;div&gt;-backBtn: QPushButton*&lt;/div&gt;&lt;div&gt;-topicsLabel: QLabel*&lt;/div&gt;&lt;div&gt;-tagsLabel: QLabel*&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=14;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-41">
+          <mxGeometry y="26" width="330" height="214" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-43" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontSize=14;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-41">
+          <mxGeometry y="240" width="330" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-44" value="&lt;div&gt;+BookPage(parent: QWidget* = nullptr)&lt;/div&gt;&lt;div&gt;+setBook(book: const Literature&amp;amp;)&lt;/div&gt;&lt;div&gt;+isLikedFn: std::function&amp;lt;bool(const Literature&amp;amp;)&amp;gt;&lt;/div&gt;&lt;div&gt;&amp;lt;&amp;lt;signal&amp;gt;&amp;gt; backRequested()&lt;/div&gt;&lt;div&gt;&amp;lt;&amp;lt;signal&amp;gt;&amp;gt; like(QString title)&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=14;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-41">
+          <mxGeometry y="248" width="330" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-45" value="SettingsPage" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1480" y="902" width="480" height="450" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-46" value="&lt;div&gt;-backend: Recommender*&lt;/div&gt;&lt;div&gt;-darkModeToggle: QCheckBox*&lt;/div&gt;&lt;div&gt;-windowSizeBox: QComboBox*&lt;/div&gt;&lt;div&gt;-fontSizeSlider: QSlider*&lt;/div&gt;&lt;div&gt;-fullscreenToggle: QCheckBox*&lt;/div&gt;&lt;div&gt;-tagInput: QLineEdit*&lt;/div&gt;&lt;div&gt;-addTagButton: QPushButton*&lt;/div&gt;&lt;div&gt;-removeTagButton: QPushButton*&lt;/div&gt;&lt;div&gt;-tagsList: QListWidget*&lt;/div&gt;&lt;div&gt;-topicInput: QLineEdit*&lt;/div&gt;&lt;div&gt;-addTopicButton: QPushButton*&lt;/div&gt;&lt;div&gt;-removeTopicButton: QPushButton*&lt;/div&gt;&lt;div&gt;-topicsList: QListWidget*&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=14;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-45">
+          <mxGeometry y="26" width="480" height="224" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-47" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontSize=14;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-45">
+          <mxGeometry y="250" width="480" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-48" value="&lt;div&gt;-setupUI()&lt;/div&gt;&lt;div&gt;-setupConnections()&lt;/div&gt;&lt;div&gt;-loadSettings(settings: const QSettings&amp;amp;)&lt;/div&gt;&lt;div&gt;&lt;div&gt;+SettingsPage(parent: QWidget* = nullptr, recommender: Recommender* = nullptr, settings: const QSettings&amp;amp; = QSettings())&lt;/div&gt;&lt;div&gt;&amp;lt;&amp;lt;signal&amp;gt;&amp;gt; themeChanged(darkMode: bool)&lt;/div&gt;&lt;div&gt;&amp;lt;&amp;lt;signal&amp;gt;&amp;gt; windowSizeChanged(size: QSize)&lt;/div&gt;&lt;div&gt;&amp;lt;&amp;lt;signal&amp;gt;&amp;gt; fontSizeChanged(size: int)&lt;/div&gt;&lt;div&gt;&amp;lt;&amp;lt;signal&amp;gt;&amp;gt; fullscreenToggled(enabled: bool)&lt;/div&gt;&lt;div&gt;&amp;lt;&amp;lt;signal&amp;gt;&amp;gt; preferredTagsChanged(tags: QStringList)&lt;/div&gt;&lt;div&gt;&amp;lt;&amp;lt;signal&amp;gt;&amp;gt; preferredTopicsChanged(topics: QStringList)&lt;/div&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=14;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-45">
+          <mxGeometry y="258" width="480" height="192" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-49" value="UserPage" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1480" y="1372" width="350" height="290" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-50" value="&lt;div&gt;-avatarLabel: QLabel*&lt;/div&gt;&lt;div&gt;-usernameLabel: QLabel*&lt;/div&gt;&lt;div&gt;-usernameEdit: QLineEdit*&lt;/div&gt;&lt;div&gt;-changeUsernameButton: QPushButton*&lt;/div&gt;&lt;div&gt;-likedBooksArea: BookArea*&lt;/div&gt;&lt;div&gt;-mainLayout: QVBoxLayout*&lt;/div&gt;&lt;div&gt;-backend: Recommender*&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=14;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-49">
+          <mxGeometry y="26" width="350" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-51" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontSize=14;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-49">
+          <mxGeometry y="150" width="350" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-52" value="&lt;div&gt;+UserPage(parent: QWidget* = nullptr, recommender: Recommender* = nullptr)&lt;/div&gt;&lt;div&gt;+updLikesRuntime()&lt;/div&gt;&lt;div&gt;&amp;lt;&amp;lt;signal&amp;gt;&amp;gt; usernameChanged(newName: QString)&lt;/div&gt;&lt;div&gt;&amp;lt;&amp;lt;signal&amp;gt;&amp;gt; bookSelected(title: QString)&lt;/div&gt;&lt;div&gt;-onChangeUsernameClicked()&lt;/div&gt;&lt;div&gt;-updateAvatar()&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=14;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-49">
+          <mxGeometry y="158" width="350" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-53" value="SearchPage" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1480" y="1692" width="500" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-54" value="&lt;div&gt;-searchBar: QLineEdit*&lt;/div&gt;&lt;div&gt;-titleLabel: QLabel*&lt;/div&gt;&lt;div&gt;-resultsArea: BookArea*&lt;/div&gt;&lt;div&gt;-layout: QVBoxLayout*&lt;/div&gt;&lt;div&gt;-backend: Recommender*&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=14;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-53">
+          <mxGeometry y="26" width="500" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-55" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontSize=14;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-53">
+          <mxGeometry y="120" width="500" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-56" value="&lt;div&gt;+SearchPage(parent: QWidget* = nullptr, backend: Recommender* = nullptr)&lt;/div&gt;&lt;div&gt;+performSearch(query: const QString&amp;amp;)&lt;/div&gt;&lt;div&gt;&amp;lt;&amp;lt;signal&amp;gt;&amp;gt; bookSelected(title: QString)&lt;/div&gt;&lt;div&gt;&amp;lt;&amp;lt;signal&amp;gt;&amp;gt; searchRequested(query: QString)&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=14;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-53">
+          <mxGeometry y="128" width="500" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-57" value="HomePage" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1480" y="292" width="300" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-58" value="&lt;div&gt;-backend: Recommender*&lt;/div&gt;&lt;div&gt;-greetingLabel: QLabel*&lt;/div&gt;&lt;div&gt;-searchBar: QLineEdit*&lt;/div&gt;&lt;div&gt;-recommendationsArea: BookArea*&lt;/div&gt;&lt;div&gt;-layout: QVBoxLayout*&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=14;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-57">
+          <mxGeometry y="26" width="300" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-59" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;fontSize=14;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-57">
+          <mxGeometry y="120" width="300" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-60" value="&lt;div&gt;+HomePage(parent: QWidget* = nullptr, recommender: Recommender* = nullptr)&lt;/div&gt;&lt;div&gt;&amp;lt;&amp;lt;signal&amp;gt;&amp;gt; searchRequested(query: QString)&lt;/div&gt;&lt;div&gt;&amp;lt;&amp;lt;signal&amp;gt;&amp;gt; bookSelected(title:&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;QString&lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;)&lt;/span&gt;&lt;/div&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=14;" vertex="1" parent="-mlx4ThUr_hJ16GrJBPg-57">
+          <mxGeometry y="128" width="300" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-61" value="QMainWindow" style="html=1;whiteSpace=wrap;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="792" width="100" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-63" value="" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;exitX=0.002;exitY=0.043;exitDx=0;exitDy=0;edgeStyle=orthogonalEdgeStyle;exitPerimeter=0;" edge="1" parent="1" source="-mlx4ThUr_hJ16GrJBPg-12" target="-mlx4ThUr_hJ16GrJBPg-18">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="120" y="980" as="sourcePoint" />
+            <mxPoint x="110" y="760" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-64" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitX=0.004;exitY=0.044;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1" source="-mlx4ThUr_hJ16GrJBPg-12" target="-mlx4ThUr_hJ16GrJBPg-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-71" value="" style="endArrow=diamondThin;endFill=1;endSize=24;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="-mlx4ThUr_hJ16GrJBPg-14" target="-mlx4ThUr_hJ16GrJBPg-2">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="-1030" y="1390" as="sourcePoint" />
+            <mxPoint x="-870" y="1390" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-72" value="" style="endArrow=diamondThin;endFill=1;endSize=24;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="-mlx4ThUr_hJ16GrJBPg-2" target="-mlx4ThUr_hJ16GrJBPg-6">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="-360" y="1330" as="sourcePoint" />
+            <mxPoint x="-200" y="1330" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-73" value="" style="endArrow=diamondThin;endFill=0;endSize=24;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="-mlx4ThUr_hJ16GrJBPg-2">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="-340" y="1300" as="sourcePoint" />
+            <mxPoint x="-260" y="983" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="-260" y="983" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-75" value="Extends" style="endArrow=block;endSize=16;endFill=0;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="-mlx4ThUr_hJ16GrJBPg-28" target="-mlx4ThUr_hJ16GrJBPg-31">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="2435" y="602" as="sourcePoint" />
+            <mxPoint x="2595" y="602" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-76" value="Extends" style="endArrow=block;endSize=16;endFill=0;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="-mlx4ThUr_hJ16GrJBPg-23" target="-mlx4ThUr_hJ16GrJBPg-26">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="2655" y="572" as="sourcePoint" />
+            <mxPoint x="2790" y="572" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-77" value="" style="endArrow=diamondThin;endFill=1;endSize=24;html=1;rounded=0;exitX=0.497;exitY=1.007;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="-mlx4ThUr_hJ16GrJBPg-30" target="-mlx4ThUr_hJ16GrJBPg-22">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="2365" y="652" as="sourcePoint" />
+            <mxPoint x="2525" y="652" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-78" value="Extends" style="endArrow=block;endSize=16;endFill=0;html=1;rounded=0;exitX=0.507;exitY=1.014;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitPerimeter=0;" edge="1" parent="1" source="-mlx4ThUr_hJ16GrJBPg-35" target="-mlx4ThUr_hJ16GrJBPg-36">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="2415" y="922" as="sourcePoint" />
+            <mxPoint x="2575" y="922" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-79" value="" style="endArrow=diamondThin;endFill=1;endSize=24;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" edge="1" parent="1" source="-mlx4ThUr_hJ16GrJBPg-32">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="2455" y="882" as="sourcePoint" />
+            <mxPoint x="2366" y="950" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-81" value="Extends" style="endArrow=block;endSize=16;endFill=0;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="-mlx4ThUr_hJ16GrJBPg-37" target="-mlx4ThUr_hJ16GrJBPg-61">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="1140" y="1062" as="sourcePoint" />
+            <mxPoint x="1300" y="1062" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-82" value="" style="endArrow=diamondThin;endFill=0;endSize=24;html=1;rounded=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="-mlx4ThUr_hJ16GrJBPg-42" target="-mlx4ThUr_hJ16GrJBPg-38">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="1560" y="1055" as="sourcePoint" />
+            <mxPoint x="1490" y="1262" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-83" value="" style="endArrow=diamondThin;endFill=0;endSize=24;html=1;rounded=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="-mlx4ThUr_hJ16GrJBPg-46" target="-mlx4ThUr_hJ16GrJBPg-38">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="1860" y="1042" as="sourcePoint" />
+            <mxPoint x="1630" y="1042" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-84" value="" style="endArrow=diamondThin;endFill=0;endSize=24;html=1;rounded=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="-mlx4ThUr_hJ16GrJBPg-58" target="-mlx4ThUr_hJ16GrJBPg-38">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="1860" y="1092" as="sourcePoint" />
+            <mxPoint x="1330" y="1062" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-85" value="" style="endArrow=diamondThin;endFill=0;endSize=24;html=1;rounded=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitX=0.006;exitY=0.4;exitDx=0;exitDy=0;exitPerimeter=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="-mlx4ThUr_hJ16GrJBPg-54" target="-mlx4ThUr_hJ16GrJBPg-38">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="1840" y="1162" as="sourcePoint" />
+            <mxPoint x="1610" y="1162" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-86" value="" style="endArrow=diamondThin;endFill=0;endSize=24;html=1;rounded=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="-mlx4ThUr_hJ16GrJBPg-50" target="-mlx4ThUr_hJ16GrJBPg-38">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="1820" y="1242" as="sourcePoint" />
+            <mxPoint x="1590" y="1242" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-87" value="" style="endArrow=diamondThin;endFill=1;endSize=24;html=1;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="-mlx4ThUr_hJ16GrJBPg-23" target="-mlx4ThUr_hJ16GrJBPg-58">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="1850" y="682" as="sourcePoint" />
+            <mxPoint x="2070" y="552" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="2100" y="835" />
+              <mxPoint x="2100" y="365" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-88" value="" style="endArrow=diamondThin;endFill=1;endSize=24;html=1;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="-mlx4ThUr_hJ16GrJBPg-23" target="-mlx4ThUr_hJ16GrJBPg-50">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="1990" y="812" as="sourcePoint" />
+            <mxPoint x="2040" y="1182" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="2100" y="835" />
+              <mxPoint x="2100" y="1460" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-89" value="" style="endArrow=diamondThin;endFill=1;endSize=24;html=1;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="-mlx4ThUr_hJ16GrJBPg-23" target="-mlx4ThUr_hJ16GrJBPg-54">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="2080" y="1012" as="sourcePoint" />
+            <mxPoint x="2240" y="1012" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-90" value="Extends" style="endArrow=block;endSize=16;endFill=0;html=1;rounded=0;exitX=0.995;exitY=0.03;exitDx=0;exitDy=0;exitPerimeter=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="-mlx4ThUr_hJ16GrJBPg-45">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="2580" y="1482" as="sourcePoint" />
+            <mxPoint x="2330" y="1309" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="2160" y="915" />
+              <mxPoint x="2160" y="1309" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-91" value="Extends" style="endArrow=block;endSize=16;endFill=0;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1.008;exitY=0.059;exitDx=0;exitDy=0;exitPerimeter=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="-mlx4ThUr_hJ16GrJBPg-53" target="-mlx4ThUr_hJ16GrJBPg-36">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="2380" y="1522" as="sourcePoint" />
+            <mxPoint x="2471" y="1530" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-92" value="Extends" style="endArrow=block;endSize=16;endFill=0;html=1;rounded=0;exitX=1.012;exitY=0.058;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitPerimeter=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" target="-mlx4ThUr_hJ16GrJBPg-36">
+          <mxGeometry x="0.2503" width="160" relative="1" as="geometry">
+            <mxPoint x="1830.1999999999998" y="1388.8200000000002" as="sourcePoint" />
+            <mxPoint x="2325" y="1309.5" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="2156" y="1389" />
+              <mxPoint x="2156" y="1310" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-93" value="Extends" style="endArrow=block;endSize=16;endFill=0;html=1;rounded=0;exitX=1.004;exitY=0.035;exitDx=0;exitDy=0;exitPerimeter=0;edgeStyle=orthogonalEdgeStyle;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="-mlx4ThUr_hJ16GrJBPg-41" target="-mlx4ThUr_hJ16GrJBPg-36">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="1870" y="802" as="sourcePoint" />
+            <mxPoint x="2270" y="1272" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="2160" y="544" />
+              <mxPoint x="2160" y="1310" />
+              <mxPoint x="2329" y="1310" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-94" value="Extends" style="endArrow=block;endSize=16;endFill=0;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" target="-mlx4ThUr_hJ16GrJBPg-36">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="1780" y="312" as="sourcePoint" />
+            <mxPoint x="2641" y="1540" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="2160" y="312" />
+              <mxPoint x="2160" y="1310" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-96" value="" style="endArrow=diamondThin;endFill=1;endSize=24;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.014;entryY=0.083;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="-mlx4ThUr_hJ16GrJBPg-10" target="-mlx4ThUr_hJ16GrJBPg-38">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="860" y="980" as="sourcePoint" />
+            <mxPoint x="1020" y="980" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-97" value="" style="endArrow=block;dashed=1;endFill=0;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="-mlx4ThUr_hJ16GrJBPg-54" target="-mlx4ThUr_hJ16GrJBPg-12">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="880" y="1140" as="sourcePoint" />
+            <mxPoint x="1040" y="1140" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1000" y="1765" />
+              <mxPoint x="1000" y="1299" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-98" value="" style="endArrow=block;dashed=1;endFill=0;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="-mlx4ThUr_hJ16GrJBPg-42" target="-mlx4ThUr_hJ16GrJBPg-12">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="1450" y="610" as="sourcePoint" />
+            <mxPoint x="1190" y="1240" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1480" y="670" />
+              <mxPoint x="1000" y="670" />
+              <mxPoint x="1000" y="1299" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-99" value="" style="endArrow=block;dashed=1;endFill=0;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="-mlx4ThUr_hJ16GrJBPg-46" target="-mlx4ThUr_hJ16GrJBPg-12">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="940" y="1300" as="sourcePoint" />
+            <mxPoint x="1100" y="1300" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1440" y="1040" />
+              <mxPoint x="1440" y="1460" />
+              <mxPoint x="1000" y="1460" />
+              <mxPoint x="1000" y="1299" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-100" value="" style="endArrow=block;dashed=1;endFill=0;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="-mlx4ThUr_hJ16GrJBPg-58">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="1040" y="1400" as="sourcePoint" />
+            <mxPoint x="740" y="1300" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1000" y="365" />
+              <mxPoint x="1000" y="1300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-mlx4ThUr_hJ16GrJBPg-101" value="" style="endArrow=block;dashed=1;endFill=0;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="-mlx4ThUr_hJ16GrJBPg-50" target="-mlx4ThUr_hJ16GrJBPg-12">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="950" y="1490" as="sourcePoint" />
+            <mxPoint x="1110" y="1490" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1000" y="1460" />
+              <mxPoint x="1000" y="1299" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

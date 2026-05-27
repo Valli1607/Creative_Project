@@ -130,6 +130,7 @@ void MainWindow::setupConnections() {
             this, [this]()
             {
                 stack->setCurrentWidget(homePage);
+                homePage->recommend(20); //RUNTIME UPDATE
             });
 
     connect(searchButton, &QPushButton::clicked,

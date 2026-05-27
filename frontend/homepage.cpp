@@ -41,3 +41,6 @@ HomePage::HomePage(QWidget* parent, Recommender * recommender)
 
     recommendationsArea->setBooks(backend->recommend(20));
 }
+void HomePage::recommend(int n) { //RUNTIME UPDATE
+    recommendationsArea->setBooks(backend->recommend(n));
+}
